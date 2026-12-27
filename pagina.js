@@ -112,16 +112,14 @@
     acender();
   }
 
-  // ---------- situação do curso: vem do dados.js
-  const P = window.PAGINA, convites = [...document.querySelectorAll('[data-cta]')];
-  const aberto = P && P.curso.situacao === 'aberto' && P.curso.linkDeCompra;
-  if (aberto && $('situacao')) {
-    for (const a of convites) { a.href = aberto; const s = a.querySelector('small'); if (s) s.textContent = 'Inscrições abertas. Entrar no curso'; }
-    $('situacao').textContent = 'Inscrições abertas';
-    $('nota-curso').textContent = 'O pagamento é feito fora desta página, no site de venda.';
-    $('resposta-data').textContent = 'Já abriu. Toque em “Quero tirar do papel” para entrar.';
-    document.querySelector('.zero .nota').hidden = true;
-  }
+  // ---------- fila da mentoria: as respostas viram uma mensagem pronta no WhatsApp. Cada campo com data-rotulo entra como uma linha
+  const P = window.PAGINA, fila = $('form-fila');
+  if (fila) fila.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const linhas = [...fila.querySelectorAll('[data-rotulo]')].map((c) => `${c.dataset.rotulo}: ${c.value.trim()}`);
+    const url = `https://wa.me/${(P && P.whatsapp) || '5511968864653'}?text=${encodeURIComponent(['Oi, Marcelo! Quero entrar na fila da mentoria.', ...linhas].join('\n'))}`;
+    if (!open(url, '_blank')) location.href = url;
+  });
   if (P && P.empresa) $('empresa').textContent = ' · ' + P.empresa;
 
   // ---------- barra do celular: some quando já existe um convite na tela, na abertura e nos passos
@@ -131,6 +129,6 @@
       for (const i of v) i.isIntersecting ? vistos.add(i.target) : vistos.delete(i.target);
       $('barra').classList.toggle('mostra', vistos.size === 0);
     });
-    for (const alvo of [document.querySelector('.capa'), trilho, document.querySelector('footer'), ...document.querySelectorAll('.compara,main .grande')]) olho.observe(alvo);
+    for (const alvo of [document.querySelector('.capa'), trilho, document.querySelector('footer'), ...document.querySelectorAll('.compara,main .grande,.fila-form')]) olho.observe(alvo);
   }
 }
