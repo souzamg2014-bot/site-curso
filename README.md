@@ -11,6 +11,7 @@ Página para quem chega pelo Instagram, quase sempre no celular. Ela vende uma i
 | `pagina.js` | Arrastar para comparar, a roda que se abre, os passos com a rolagem e a barra do celular |
 | `dados.js` | WhatsApp que recebe a fila e dados de quem vende |
 | `teste.html`, `teste.css`, `teste.js` | A página do teste grátis, com o prompt e as referências |
+| `biblioteca.html` | A biblioteca aberta: prompts para copiar, guia de repositórios e sites de referência. Usa o `estilo.css` e o `teste.css`; o pouco que é só dela está dentro da própria página |
 | `img/roda/` | Quadros da roda: `c00` a `c24` em 3D e `r00` a `r24` a lápis, só os pares |
 | `fontes/` | Anton e Archivo, com as licenças |
 
@@ -33,7 +34,7 @@ Na pasta do projeto, rode `python -m http.server 8000` (ou `npx serve`) e abra `
 - **Passos:** ficam na lista `#cenas` do `index.html`. Dá para trocar nome, texto, ordem e quantidade sem mexer no JavaScript. O `data-liga` de cada um diz o que aparece no celular: `titulo`, `plano`, `nome`, `logica`, `preco`, `agenda`, `acabamento`. Um passo pode ligar mais de um.
 - **WhatsApp:** o texto de cada botão está no próprio link. São três mensagens: fila sem responder às perguntas, consultoria e contato geral.
 - **Perguntas da fila:** ficam no `form-fila` do `index.html`. Cada campo com `data-rotulo` vira uma linha da mensagem. Dá para trocar, tirar ou acrescentar sem mexer no JavaScript. O preço não aparece na página: é combinado na conversa.
-- **Endereço novo:** troque nas linhas marcadas com `ENDERECO` no `index.html` e no `canonical` do `teste.html`.
+- **Endereço novo:** troque nas linhas marcadas com `ENDERECO` no `index.html` e no `canonical` do `teste.html` e do `biblioteca.html`.
 
 ## Cuidados
 

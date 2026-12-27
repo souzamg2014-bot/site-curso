@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Biblioteca de IA | Marcelo Gonçalves</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prompts para copiar, um guia com 23 repositórios e sites de referência para criar com IA. Aberto para quem quiser usar.">
+<meta name="theme-color" content="#f1e8da">
+<link rel="canonical" href="https://souzamg2014-bot.github.io/site-curso/biblioteca.html">
+<meta property="og:image" content="https://souzamg2014-bot.github.io/site-curso/img/link.jpg">
+<link rel="icon" type="image/webp" href="img/robo.webp">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="teste.css">
+<style>
+/* só desta página: cartões de prompt, de repositório e de site */
+.vez .etapa{max-width:860px;margin-top:44px}
+.prompt{font:400 15px/1.55 Archivo,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--cartao);color:var(--papel);border-radius:14px;padding:18px;margin:0}
+.vez .ver-prompt{border-top:0;margin-top:0}.vez p+.ver-prompt{border-top:2px solid var(--tinta);margin-top:18px}
+.ver-prompt .copiar{margin:14px 0 22px}
+.ferr{list-style:none;display:grid;gap:12px;padding-bottom:22px}
+.ferr li{background:#fff;border:2px solid var(--tinta);border-radius:18px;padding:14px 16px}
+.ferr h4{margin:0;font:700 18px/1.3 Archivo,system-ui,sans-serif;overflow-wrap:anywhere}
+.ferr h4 a{display:inline-block;padding:6px 0;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--escuro)}
+.ferr p{padding:0;margin-top:6px;font-size:16px;line-height:1.45}
+.ferr .autor{font-size:14.5px;color:var(--cinza-papel)}
+.vez .etapa>.ferr{margin-top:18px;padding-bottom:0}
+.vez .nota{color:var(--cinza-papel);max-width:42em}
+@media(max-width:899px){.fecho h2{font-size:14.6vw}}
+@media(min-width:900px){.ferr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="caixa topo"><a class="nome" href="index.html">Marcelo Gonçalves<span>IA na prática</span></a><a class="falar" href="index.html#fila">Entrar na fila</a></header>
+<main>
+<section class="papel vez" aria-labelledby="t-bib">
+  <div class="caixa">
+    <h1 id="t-bib"><span>Biblioteca</span> <b>de IA</b></h1>
+    <p class="fala">Prompts, repositórios e sites para tirar mais da IA. Está tudo aberto, pode usar. A parte difícil é encaixar isso no seu dia a dia e deixar funcionando: <strong>é o que eu ensino na mentoria.</strong></p>
+    <div class="etapa" id="prompts">
+      <h3><b>1</b>Prompts para copiar</h3>
+      <p>Abra o Claude ou o ChatGPT, cole o prompt e troque o que está entre colchetes. Cada IA responde de um jeito: confira o que veio antes de usar.</p>
+      <details class="ver-prompt"><summary>Modelo de 6 partes</summary><p>Serve para qualquer pedido. Preencha cada linha com o que só você sabe.</p><pre class="prompt" tabindex="0">Cenário: [o que você vende e como atende hoje]
+Problema: [o que atrapalha o seu dia]
+Público: [quem vai usar e em qual aparelho]
+Objetivo: [o que a pessoa precisa conseguir fazer]
+Restrições: [tamanho, prazo, o que não pode faltar e o que não pode ter]
+Resultado: [o que você quer receber e como vai conferir]
+
+Antes de começar, me faça até 3 perguntas.</pre><button class="botao copiar" type="button">Copiar o prompt</button></details>
+      <details class="ver-prompt"><summary>Um CRM simples, em um arquivo</summary><p>Troque [produto] pelo que você vende. Teste com clientes inventados antes de usar, e baixe a cópia dos dados toda semana.</p><pre class="prompt" tabindex="0">Cenário: eu vendo [produto] e atendo pelo WhatsApp. Hoje os pedidos ficam perdidos nas conversas.
+Problema: esqueço quem pediu preço e não voltei a responder.
+Público: só eu vou usar, no computador. Eu não programo.
+
+Objetivo: um quadro com quatro colunas: Novo, Conversando, Proposta e Fechado. Cada cliente é um cartão com nome, contato, de onde veio, o que quer, valor e próximo passo com data. Em Fechado fica quem comprou ou desistiu.
+Restrições: um arquivo HTML só, sem biblioteca, sem cadastro e sem internet. Guarda os dados no meu navegador. Só clientes inventados no teste.
+Resultado: abro o arquivo e consigo criar, editar, mudar de coluna e apagar com confirmação. Quem passou da data aparece em laranja, menos em Fechado. Quero um botão que baixa uma cópia dos dados e outro que traz a cópia de volta.
+
+Antes de construir, me faça até 3 perguntas. No fim, me diga em uma frase o que este quadro não faz.</pre><button class="botao copiar" type="button">Copiar o prompt</button></details>
+      <details class="ver-prompt"><summary>A primeira tela de um site</summary><p>Troque o que está entre colchetes e envie com uma foto do seu produto.</p><pre class="prompt" tabindex="0">Refaça a primeira tela do site da minha loja. Eu vendo [produto] para [quem compra].
+
+1. Faça o título ocupar a tela toda e ponha a foto do produto na frente das letras, sem atrapalhar a leitura.
+2. Use cores calmas na página e guarde a cor forte só para o botão de [encomendar].
+3. Mostre na primeira tela a partir de quanto custa e para quantas pessoas serve: [preço e tamanho].
+4. Escreva uma frase que explique como funciona, do jeito que eu falo com cliente: [como você explica no balcão].
+
+Restrições: um arquivo HTML só, que funcione bem no celular. Não invente preço, prazo nem depoimento.
+Antes de construir, me faça até 3 perguntas. Depois, me mostre duas versões para eu escolher.</pre><button class="botao copiar" type="button">Copiar o prompt</button></details>
+      <p class="nota">Quer ver o antes e o depois da sua ideia? <a href="teste.html">Faça o teste grátis</a>, que monta um prompt com uma referência de design.</p>
+    </div>
+    <div class="etapa" id="repositorios">
+      <h3><b>2</b>Guia de repositórios</h3>
+      <p>São 23 projetos abertos, na ordem em que entram num trabalho. Em cada um: o que faz e onde é fácil tropeçar.</p>
+      <details class="ver-prompt"><summary>1. Pesquisa e contexto (5)</summary><ul class="ferr">
+        <li><h4><a href="https://github.com/agentsmd/agents.md" target="_blank" rel="noopener">agentsmd/agents.md</a></h4><p>Um arquivo de texto chamado AGENTS.md, na pasta do projeto, com as regras que toda IA deve ler antes de mexer.</p><p class="autor"><strong>Atenção:</strong> Não traz modelo pronto para site, marca ou oferta. Se o arquivo for ruim, a IA segue coisa ruim. <strong>Licença:</strong> MIT.</p></li>
+        <li><h4><a href="https://github.com/google-labs-code/design.md" target="_blank" rel="noopener">google-labs-code/design.md</a></h4><p>Um formato de arquivo que descreve a marca para a IA: cor, letra e espaço, com o motivo de cada escolha. Vem com um programa que confere o arquivo.</p><p class="autor"><strong>Atenção:</strong> Está em versão alpha e vai mudar. Se a marca não foi pensada, o arquivo só organiza a falta. <strong>Licença:</strong> Apache 2.0.</p></li>
+        <li><h4><a href="https://github.com/firecrawl/anydoc" target="_blank" rel="noopener">firecrawl/anydoc</a></h4><p>Transforma Word, PowerPoint, Excel, EPUB, CSV e PDF com texto em Markdown, um formato que a IA lê melhor.</p><p class="autor"><strong>Atenção:</strong> Não lê página escaneada sozinho. A opção que lê envia o documento inteiro para a Firecrawl: cuidado com arquivo sigiloso. <strong>Licença:</strong> MIT.</p></li>
+        <li><h4><a href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener">mvanhorn/last30days-skill</a></h4><p>Você dá um tema, e ele busca os últimos 30 dias em Reddit, Hacker News, YouTube, GitHub e outras fontes. Entrega um resumo com as fontes.</p><p class="autor"><strong>Atenção:</strong> As fontes são muito voltadas ao inglês e aos Estados Unidos. Não coloque nome de cliente sigiloso no tema. <strong>Licença:</strong> MIT.</p></li>
+        <li><h4><a href="https://github.com/upstash/context7" target="_blank" rel="noopener">upstash/context7</a></h4><p>Quando a IA vai usar uma ferramenta de programação, busca o manual atual dela e entrega o trecho certo.</p><p class="autor"><strong>Atenção:</strong> A pergunta vai para o servidor deles. Não ajuda em texto, preço ou design. <strong>Licença:</strong> MIT no que está no repositório.</p></li>
+      </ul></details>
+      <details class="ver-prompt"><summary>2. Planejamento e lógica (5)</summary><ul class="ferr">
+        <li><h4><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a></h4><p>Instruções curtas para a IA. A principal, grilling, entrevista você até não sobrar decisão em aberto.</p><p class="autor"><strong>Atenção:</strong> Entrevista longa cansa. Algumas das skills só rodam quando você chama. <strong>Licença:</strong> MIT.</p></li>
+        <li><h4><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a></h4><p>Faz a IA seguir uma ordem fixa: entender, desenhar, planejar, testar, construir e provar que funciona.</p><p class="autor"><strong>Atenção:</strong> Pesado para tarefa pequena. Conflita com outro método de planejamento ligado ao mesmo tempo. <strong>Licença:</strong> MIT.</p></li>
+        <li><h4><a href="https://github.com/Fission-AI/OpenSpec" target="_blank" rel="noopener">Fission-AI/OpenSpec</a></h4><p>Cada mudança ganha uma pasta com motivo, requisitos, desenho e tarefas. No fim, a especificação geral é atualizada.</p><p class="autor"><strong>Atenção:</strong> Envia dados de uso por padrão, e dá para desligar. Os documentos só ajudam se você ler. <strong>Licença:</strong> MIT.</p></li>
+        <li><h4><a href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">DietrichGebert/ponytail</a></h4><p>Faz a IA procurar a menor solução completa. Antes de criar, ela vê se aquilo já existe no projeto.</p><p class="autor"><strong>Atenção:</strong> Economiza, mas não deixa mais seguro, segundo o relatório do próprio autor. <strong>Licença:</strong> MIT.</p></li>
+        <li><h4><a href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener">cathrynlavery/diagram-design</a></h4><p>Desenha diagramas de aparência editorial num arquivo que abre com dois cliques.</p><p class="autor"><strong>Atenção:</strong> Sem site ou guia de marca, sai com o visual padrão. <strong>Licença:</strong> MIT.</p></li>
+      </ul></details>
+      <details class="ver-prompt"><summary>3. Visual, polimento e movimento (6)</summary><ul class="ferr">
+        <li><h4><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a></h4><p>A skill frontend-design faz a IA pensar como diretora de arte antes de escrever código: ela planeja cor, letra e layout.</p><p class="autor"><strong>Atenção:</strong> É só orientação. Nada confere se a IA obedeceu. <strong>Licença:</strong> Apache 2.0 nessa skill; cada skill do repositório tem a sua.</p></li>
+        <li><h4><a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener">pbakaus/impeccable</a></h4><p>Dá à IA 24 comandos de design, como criticar, acalmar e ajustar letras. Junto vem um programa que aponta 63 problemas conhecidos na tela.</p><p class="autor"><strong>Atenção:</strong> É mais forte em tela que já existe. Pode instalar um gancho que roda sozinho, e dá para recusar. <strong>Licença:</strong> Apache 2.0.</p></li>
+        <li><h4><a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">heydamir/unslop</a></h4><p>Pega uma tela com cara de IA, lista os sinais, propõe uma direção e corrige em nove passadas.</p><p class="autor"><strong>Atenção:</strong> É instrução em texto, sem garantia de que a IA cumpra. <strong>Licença:</strong> CC BY 4.0, com crédito a Damir Sokolovsky.</p></li>
+        <li><h4><a href="https://github.com/emilkowalski/skills" target="_blank" rel="noopener">emilkowalski/skills</a></h4><p>17 skills sobre movimento e detalhes de tela: animação, gestos e sensação de app no celular.</p><p class="autor"><strong>Atenção:</strong> Quase tudo é para site e app em React. Não cria identidade visual. <strong>Licença:</strong> MIT.</p></li>
+        <li><h4><a href="https://github.com/enesozturk/dimensional-drawing" target="_blank" rel="noopener">enesozturk/dimensional-drawing</a></h4><p>Faz a IA desenhar um componente de tela, ou um produto, como folha técnica com medidas. Depois anima a folha.</p><p class="autor"><strong>Atenção:</strong> Sai só em preto, branco e cinza, sem marca. <strong>Licença:</strong> MIT.</p></li>
+        <li><h4><a href="https://github.com/gkurt/tegaki" target="_blank" rel="noopener">gkurt/tegaki</a></h4><p>Transforma texto em animação de escrita à mão, traço por traço.</p><p class="autor"><strong>Atenção:</strong> Várias fontes vêm sem ã, ç e é nos traços animados. Em português, escolha uma que tenha os acentos. <strong>Licença:</strong> MIT no código; as fontes têm licença própria.</p></li>
+      </ul></details>
+      <details class="ver-prompt"><summary>4. Texto e preço (2)</summary><ul class="ferr">
+        <li><h4><a href="https://github.com/fabricioctelles/skills" target="_blank" rel="noopener">fabricioctelles/skills</a></h4><p>A skill humanizar revisa ou escreve texto em português para soar natural, sem mudar fato, prazo ou promessa.</p><p class="autor"><strong>Atenção:</strong> Leia o resultado em voz alta. Ela não garante passar em detector, e diz isso. <strong>Licença:</strong> Apache 2.0 na coleção.</p></li>
+        <li><h4><a href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener">coreyhaines31/marketingskills</a></h4><p>Roteiros de marketing para a IA: montar a oferta, pensar o preço, organizar a voz do cliente e escrever a página.</p><p class="autor"><strong>Atenção:</strong> Tudo em inglês e em dólar, pensado para o mercado americano. <strong>Licença:</strong> MIT.</p></li>
+      </ul></details>
+      <details class="ver-prompt"><summary>5. Integrações, conferência e segurança (5)</summary><ul class="ferr">
+        <li><h4><a href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener">n8n-io/n8n</a></h4><p>Liga aplicativos entre si num desenho de blocos: chegou formulário, avisa no WhatsApp, grava na planilha, chama a IA.</p><p class="autor"><strong>Atenção:</strong> Alguém precisa hospedar, atualizar e fazer cópia de segurança. Não é open source: leia a licença antes de vender serviço com ele. <strong>Licença:</strong> Sustainable Use License.</p></li>
+        <li><h4><a href="https://github.com/czlonkowski/n8n-skills" target="_blank" rel="noopener">czlonkowski/n8n-skills</a></h4><p>14 skills que ensinam a IA a montar, conferir e hospedar fluxos do n8n.</p><p class="autor"><strong>Atenção:</strong> Depende de outro projeto, o servidor n8n-mcp. Comece por uma instalação de teste. <strong>Licença:</strong> MIT.</p></li>
+        <li><h4><a href="https://github.com/vercel-labs/agent-browser" target="_blank" rel="noopener">vercel-labs/agent-browser</a></h4><p>Dá à IA um navegador que ela controla um comando por vez.</p><p class="autor"><strong>Atenção:</strong> Os controles de segurança vêm desligados. Use em página sua ou com conta de teste. <strong>Licença:</strong> Apache 2.0.</p></li>
+        <li><h4><a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener">cloudflare/security-audit-skill</a></h4><p>Transforma a IA em auditora: ela lê o projeto por partes, e outra IA confere cada achado.</p><p class="autor"><strong>Atenção:</strong> É leitura de código, não prova. Não substitui profissional em sistema com dinheiro ou dado sensível. <strong>Licença:</strong> MIT.</p></li>
+        <li><h4><a href="https://github.com/kenryu42/cc-safety-net" target="_blank" rel="noopener">kenryu42/cc-safety-net</a></h4><p>Olha cada ação da IA antes de rodar e bloqueia as que apagam trabalho ou leem senhas.</p><p class="autor"><strong>Atenção:</strong> Não é uma caixa isolada, e pode bloquear algo legítimo. <strong>Licença:</strong> MIT.</p></li>
+      </ul></details>
+      <p class="nota">Informações da documentação de cada projeto, lidas em 27/12/2026. Os projetos são dos autores citados, sem ligação com o meu trabalho. Versões e licenças mudam: abra o repositório antes de usar.</p>
+    </div>
+    <div class="etapa" id="sites">
+      <h3><b>3</b>Sites para ter ideia</h3>
+      <p>Referência é um design que você admira. Ela mostra para a IA o nível que você quer. Abra, repare em uma coisa só e peça essa coisa no seu.</p>
+      <ul class="ferr">
+        <li><h4><a href="https://dontboardme.com" target="_blank" rel="noopener">Don’t Board Me</a></h4><p class="autor">Passeio com cães. Feito por The First The Last</p><p><strong>Repare:</strong> O título ocupa a tela, e o cachorro passa na frente das letras. Você olha para ele primeiro.</p><p><strong>Peça assim:</strong> “Quero um objeto grande na frente do título.”</p></li>
+        <li><h4><a href="https://landonorris.com" target="_blank" rel="noopener">Lando Norris</a></h4><p class="autor">Piloto de Fórmula 1. Feito por OFF+BRAND.</p><p><strong>Repare:</strong> Quase tudo é escuro. Uma única cor viva fica no botão da loja, e você acha o botão na hora.</p><p><strong>Peça assim:</strong> “Quero um fundo de uma cor só e uma cor viva apenas no botão.”</p></li>
+        <li><h4><a href="https://programatorio.com" target="_blank" rel="noopener">Programatório</a></h4><p class="autor">Estúdio de Londrina, no Paraná</p><p><strong>Repare:</strong> O site abre com “Funciona assim: você desenha, nós desenvolvemos.” Uma frase explica o negócio.</p><p><strong>Peça assim:</strong> “Quero uma frase curta que explica o negócio logo no começo.”</p></li>
+        <li><h4><a href="https://threejs-journey.com" target="_blank" rel="noopener">Three.js Journey</a></h4><p class="autor">Curso de 3D para web. Feito por Bruno Simon</p><p><strong>Repare:</strong> A promessa, o preço e o botão aparecem antes de rolar. Ninguém precisa procurar.</p><p><strong>Peça assim:</strong> “Quero a promessa e o botão juntos, sem precisar rolar a tela.”</p></li>
+        <li><h4><a href="https://prompt-motion.com/" target="_blank" rel="noopener">Prompt Motion</a></h4><p class="autor">Biblioteca de vídeos feitos com IA</p><p><strong>Repare:</strong> Você vê o vídeo pronto primeiro. O prompt que fez aquele vídeo fica a um toque.</p><p><strong>Peça assim:</strong> “Quero o resultado em tamanho grande antes de qualquer explicação.”</p></li>
+      </ul>
+      <p class="nota">Os sites são dos autores citados. Eu não participei deles, e eles não têm ligação com o meu trabalho.</p>
+    </div>
+  </div>
+</section>
+<section class="fecho">
+  <div class="caixa">
+    <h2><span>Quer isso</span> <b>funcionando?</b></h2>
+    <div class="escolha"><a class="botao preto grande" href="index.html#fila">Entrar na fila<small>Mentoria em turmas de 5 a 10 pessoas</small></a></div>
+  </div>
+</section>
+</main>
+<script>
+// copia o prompt que está logo antes do botão; sem permissão de copiar, deixa o texto selecionado
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('.copiar'); if (!b) return;
+  const pre = b.previousElementSibling;
+  try { await navigator.clipboard.writeText(pre.textContent); b.textContent = 'Copiado'; }
+  catch (err) { const s = getSelection(), r = document.createRange(); r.selectNodeContents(pre); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selecionei o texto. Toque nele e escolha Copiar'; }
+});
+</script>
+</body>
+</html>
