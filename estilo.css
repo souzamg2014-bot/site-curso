@@ -195,7 +195,7 @@ details p{padding-bottom:18px;max-width:42em}
 @media(min-width:900px){
   .capa{padding:0;height:800px;min-height:760px}
   .topo{max-width:1180px;margin:0 auto;padding:0 20px;min-height:76px}
-  h1{position:absolute;left:max(40px,calc(50% - 570px));top:92px;z-index:0}
+  h1{position:absolute;left:max(40px,calc(50% - 570px));top:92px;z-index:2}
   .l1{font-size:92px;line-height:1.14}
   .l2{font-size:186px;line-height:1.02}
   .arte{position:absolute;right:calc(50% - 720px);top:26px;width:790px;margin:0}
@@ -222,7 +222,7 @@ details p{padding-bottom:18px;max-width:42em}
   .oficina .t-peca{font-size:calc(18*var(--u))}.oficina .gasta{left:20%;top:17%}
   .oficina .t-frase{left:calc(336*var(--u));top:calc(655*var(--u));width:calc(215*var(--u));font-size:calc(18*var(--u))}
   .oficina .t-botao{left:calc(56*var(--u));top:calc(650*var(--u));width:calc(250*var(--u));height:calc(60*var(--u));line-height:calc(60*var(--u))}
-  #projetos h2{font-size:104px}
+  #projetos h2{font-size:104px;line-height:1.16}
   .passos-abre{padding:100px 0 20px}.passos-abre h2,.passos-abre h2 b{font-size:112px}.passos-abre h2{margin-bottom:24px}.passos-abre h2 b{margin-top:34px}.passos-abre .fala{max-width:760px}
   .processo{padding-bottom:90px}
   .viva .mini{--u:min(calc((100vh - 90px)/735),1px);position:absolute;right:max(60px,calc(50% - 500px));top:45px}
