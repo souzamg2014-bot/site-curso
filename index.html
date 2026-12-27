@@ -18,22 +18,36 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/webp" href="img/robo.webp">
-<link rel="preload" href="img/rasgo.webp" as="image">
+<link rel="preload" href="img/mascote.webp" as="image">
 <link rel="preload" href="fontes/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <main>
 <section class="capa">
+  <div class="cena" aria-hidden="true">
+    <i class="luz"></i>
+    <span class="obj longe" style="--x:-1;--y:35;--w:150;--xm:-5;--ym:15;--i:0;--t:8s;--e:-2s"><img src="img/cena/lupa.webp" alt=""></span>
+    <span class="obj longe" style="--x:41;--y:2;--w:112;--xm:80;--ym:11;--i:1;--t:7s;--e:-4s"><img src="img/cena/lampada.webp" alt=""></span>
+    <span class="obj longe so-pc" style="--x:68;--y:3;--w:110;--xm:0;--ym:0;--i:2;--t:9s;--e:-1s"><img src="img/cena/moedas.webp" alt=""></span>
+    <span class="obj longe so-pc" style="--x:55;--y:45;--w:86;--xm:0;--ym:0;--i:3;--t:7.5s;--e:-3s"><img src="img/cena/celular.webp" alt=""></span>
+    <span class="obj meio" style="--x:47;--y:29;--w:176;--xm:72;--ym:21;--i:4;--t:6.5s;--e:-2s"><img src="img/cena/calendario.webp" alt=""></span>
+    <span class="obj meio" style="--x:57;--y:10;--w:190;--xm:1;--ym:30;--i:5;--t:7s;--e:-5s"><img src="img/cena/balao.webp" alt=""></span>
+    <span class="obj meio" style="--x:46;--y:67;--w:178;--xm:-5;--ym:49;--i:6;--t:8.5s;--e:-1s"><img src="img/cena/quadro.webp" alt=""></span>
+    <span class="obj perto" style="--x:84;--y:11;--w:220;--xm:73;--ym:33;--i:7;--t:7.5s;--e:-3s"><img src="img/cena/janela.webp" alt=""></span>
+    <span class="obj perto" style="--x:88;--y:60;--w:215;--xm:77;--ym:50;--i:8;--t:9s;--e:-6s"><img src="img/cena/engrenagens.webp" alt=""></span>
+  </div>
   <header class="topo"><a class="nome" href="#">Marcelo Gonçalves<span>IA na prática</span></a><a class="falar" href="#fila">Entrar na fila</a></header>
-  <h1><span class="l1">Tire seu projeto</span> <span class="l2">do papel</span></h1>
-  <img class="arte" fetchpriority="high" src="img/rasgo.webp" width="1400" height="1500" alt="Um celular com o site de uma confeitaria e um bolo 3D rasga a folha de papel e sai dela">
+  <h1 aria-label="Tire seu projeto do papel"><span class="l1">Tire seu <span class="gira" id="gira" data-palavras="projeto,site,CRM,app,sistema">projeto</span></span> <span class="l2">do papel</span></h1>
+  <div class="mascote"><img fetchpriority="high" src="img/mascote.webp" width="955" height="960" alt="O robô do site, sentado sobre uma pilha de cubos, segura um cubo aceso"></div>
   <div class="capa-texto">
     <p>Mentoria para criar do zero ou melhorar o que já existe com IA. <strong>Turmas de 5 a 10 pessoas, cada uma com o seu projeto.</strong></p>
-    <p class="pergunta">Onde está o seu projeto hoje?</p>
-    <div class="escolha">
-      <a class="botao" href="#papel">Ainda no papel</a>
-      <a class="botao preto" href="#melhorar">Já existe</a>
+    <p class="pergunta">Qual destas frases é a sua?</p>
+    <div class="dores">
+      <a class="dor" style="--i:0" href="#fila" data-campo="O que mais me trava" data-valor="Não sei por onde começar">“Não sei por onde começar”</a>
+      <a class="dor" style="--i:1" href="#fila" data-campo="Quero construir ou melhorar" data-valor="Um site">“Preciso de um site que funcione”</a>
+      <a class="dor" style="--i:2" href="#fila" data-campo="Quero construir ou melhorar" data-valor="Uma automação">“Preciso automatizar meu negócio”</a>
+      <a class="dor" style="--i:3" href="#fila" data-campo="Quero construir ou melhorar" data-valor="Um processo">“Preciso melhorar meu processo”</a>
     </div>
   </div>
 </section>
@@ -133,6 +147,10 @@
 <section class="via existe" id="projetos">
   <div class="caixa">
     <h2><span>Eu faço isso nos</span> <b>meus projetos</b></h2>
+    <ul class="placar">
+      <li><strong data-ate="39">39</strong><span><b>dias</b>A Friva, do site antigo ao de hoje</span></li>
+      <li><strong data-ate="16">16</strong><span><b>dias</b>O DTFio, de uma tela de entrada ao estúdio</span></li>
+    </ul>
     <div class="compara aparelho" id="dtfio" data-parada="38">
       <div class="moldura">
         <div class="lado"><picture><source media="(min-width: 900px)" srcset="img/dtfio-antes-largo.webp" width="1378" height="765"><img src="img/dtfio-antes-celular.webp" width="720" height="1468" alt="Primeira tela do DTFio, em 11 de dezembro: um cartão branco com e-mail e senha" loading="lazy"></picture></div>
@@ -151,7 +169,12 @@
     </div>
     <div class="quem">
       <img src="img/marcelo.webp" width="900" height="1003" alt="Marcelo Gonçalves sorrindo, de braços cruzados" loading="lazy">
-      <div><h3>Marcelo Gonçalves</h3><p>Fundador da Friva e da Flekka, que faz o DTFio, e cofundador da Balanços Patrimoniais. Passei mais de seis anos no Valor Econômico, no apoio ao Valor PRO.</p><p>Eu construo os meus produtos com IA. É esse jeito de trabalhar que eu levo para o seu projeto.</p></div>
+      <div><h3>Marcelo Gonçalves</h3><p>Eu construo os meus produtos com IA. É esse jeito de trabalhar que eu levo para o seu projeto.</p>
+        <ol class="marcos">
+          <li><b>Indústria</b>Dos 16 aos 27 anos. Comecei como ajudante geral e saí participando dos projetos de engenharia.</li>
+          <li><b>Mercado financeiro</b>Assessor de investimento na XP. Depois, mais de seis anos no Valor Econômico, no apoio ao Valor PRO.</li>
+          <li><b>Produto com IA</b>Fundador da Friva e da Flekka, que faz o DTFio, e cofundador da Balanços Patrimoniais.</li>
+        </ol></div>
     </div>
   </div>
 </section>
@@ -163,10 +186,10 @@
   </div>
   <ul class="feitos">
     <li><img src="img/tela-oficina.webp" width="1200" height="800" alt="Site de exemplo de uma oficina" loading="lazy"><h3>Um site no ar</h3><p>Com o seu link, para colocar na bio e mandar para cliente.</p></li>
-    <li><img src="img/tela-crm.webp" width="1200" height="900" alt="Quadro de clientes de exemplo" loading="lazy"><h3>Um CRM só seu</h3><p>Quem chamou, quem está decidindo e quem espera resposta.</p></li>
-    <li><img src="img/tela-automacao.webp" width="1200" height="900" alt="Desenho de uma automação de exemplo" loading="lazy"><h3>Uma tarefa automática</h3><p>O pedido chega, a IA resume, e você só confere.</p></li>
-    <li><img src="img/tela-prompts.webp" width="1200" height="900" alt="Um prompt de exemplo dividido em partes" loading="lazy"><h3>Prompts que funcionam</h3><p>Modelos seus, prontos para usar de novo.</p></li>
-    <li><img src="img/tela-design-depois.webp" width="1200" height="800" alt="Loja de bolos de exemplo com direção de arte" loading="lazy"><h3>Design com acabamento</h3><p>Letra, cor e espaço que passam confiança.</p></li>
+    <li><img src="img/tela-crm.webp" width="1200" height="800" alt="Quadro de pedidos de exemplo de uma marcenaria, com colunas de Chegou a Fechado" loading="lazy"><h3>Um CRM só seu</h3><p>Quem chamou, quem está decidindo e quem espera resposta.</p></li>
+    <li><img src="img/tela-automacao.webp" width="1200" height="800" alt="Automação de exemplo: a mensagem chega, a IA resume o pedido e a pessoa confere antes de responder" loading="lazy"><h3>Uma tarefa automática</h3><p>O pedido chega, a IA resume, e você só confere.</p></li>
+    <li><img src="img/tela-prompts.webp" width="1200" height="800" alt="Biblioteca de prompts de exemplo, com um modelo de seis partes aberto" loading="lazy"><h3>Prompts que funcionam</h3><p>Modelos seus, prontos para usar de novo.</p></li>
+    <li><img src="img/tela-design-depois.webp" width="1200" height="800" alt="Site de exemplo de uma marca de velas, com direção de arte" loading="lazy"><h3>Design com acabamento</h3><p>Letra, cor e espaço que passam confiança.</p></li>
   </ul>
   <div class="caixa">
     <p class="nota">As telas são exemplos que eu fiz.</p>
@@ -208,7 +231,7 @@
     <form class="fila-form" id="form-fila">
       <label>Como você se chama?<input data-rotulo="Nome" autocomplete="name" required></label>
       <label>O que você faz hoje?<input data-rotulo="O que eu faço" placeholder="Seu trabalho ou o seu negócio" required></label>
-      <label>O que você quer construir ou melhorar?<select data-rotulo="Quero construir ou melhorar" required><option value="">Escolha</option><option>Um site</option><option>Um CRM</option><option>Um app</option><option>Uma automação</option><option>Outra coisa</option><option>Ainda não sei</option></select></label>
+      <label>O que você quer construir ou melhorar?<select data-rotulo="Quero construir ou melhorar" required><option value="">Escolha</option><option>Um site</option><option>Um CRM</option><option>Um app</option><option>Uma automação</option><option>Um processo</option><option>Outra coisa</option><option>Ainda não sei</option></select></label>
       <label>Em que ponto está?<select data-rotulo="Em que ponto estou" required><option value="">Escolha</option><option>Só a ideia</option><option>Comecei e travei</option><option>Já existe e quero melhorar</option></select></label>
       <label>O que mais trava você?<select data-rotulo="O que mais me trava" required><option value="">Escolha</option><option>Não sei por onde começar</option><option>A IA entrega algo genérico</option><option>Começo e não termino</option><option>Falta tempo</option><option>Outra coisa</option></select></label>
       <label>Quanto você já usa IA?<select data-rotulo="Uso de IA" required><option value="">Escolha</option><option>Nunca usei</option><option>Uso às vezes</option><option>Uso todo dia</option></select></label>
@@ -239,12 +262,14 @@
 </section>
 
 <section class="fecho">
+  <div class="faixa" aria-hidden="true"><div><span>Não sei por onde começar</span><span>Preciso de um site que funcione</span><span>Preciso automatizar meu negócio</span><span>Preciso melhorar meu processo</span><span>Não sei por onde começar</span><span>Preciso de um site que funcione</span><span>Preciso automatizar meu negócio</span><span>Preciso melhorar meu processo</span></div></div>
   <div class="caixa">
     <h2><span>Vamos fazer</span> <b>acontecer?</b></h2>
-    <div class="escolha">
-      <a class="botao preto grande" href="#fila">Entrar na fila<small>Turmas de 5 a 10 pessoas</small></a>
-      <a class="botao claro grande" href="https://wa.me/5511968864653?text=Oi%2C%20Marcelo!%20Vim%20pela%20sua%20p%C3%A1gina." target="_blank" rel="noopener">Falar no WhatsApp<small>Mentoria individual ou consultoria</small></a>
-    </div>
+    <a class="ingresso" href="#fila">
+      <span class="i-a"><small>Fila aberta</small><strong>Entrar na fila</strong><em>Turmas de 5 a 10 pessoas. São 8 perguntas.</em></span>
+      <span class="i-b"><img src="img/robo.webp" width="620" height="623" alt="" loading="lazy"></span>
+    </a>
+    <p class="fecho-zap">Prefere mentoria individual ou consultoria? <a href="https://wa.me/5511968864653?text=Oi%2C%20Marcelo!%20Vim%20pela%20sua%20p%C3%A1gina." target="_blank" rel="noopener">Fale comigo no WhatsApp</a></p>
   </div>
 </section>
 </main>
