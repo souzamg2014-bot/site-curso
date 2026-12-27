@@ -104,7 +104,7 @@ h2 span,h2 b{display:block;font-weight:400;white-space:nowrap}
 .mini.tem-acabamento .tela{color:#fff}
 .mini p{transition:opacity .35s,transform .35s,color .35s}
 .cru{position:absolute;top:0;right:0;bottom:0;left:0;padding:calc(60*var(--u)) calc(24*var(--u));text-align:center;font-family:Arial,Helvetica,sans-serif}
-.cru p{transition:opacity .3s}
+.cru p{transition:opacity .1s}
 .cru .c1{font-size:calc(31*var(--u));font-weight:700;line-height:1.2}
 .cru .c2{font-size:calc(17*var(--u));margin-top:calc(14*var(--u));line-height:1.4}
 .cru .c3{display:inline-block;background:#0a7cff;color:#fff;font-size:calc(17*var(--u));padding:calc(12*var(--u)) calc(30*var(--u));margin-top:calc(18*var(--u))}
