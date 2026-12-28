@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Biblioteca de IA | Marcelo Gonçalves</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Prompts para copiar, um guia com 23 repositórios e sites de referência para criar com IA. Aberto para quem quiser usar.">
+<meta name="description" content="Prompts para copiar, um guia com 34 repositórios, recursos grátis e sites de referência para criar com IA. Aberto para quem quiser usar.">
 <meta name="theme-color" content="#f1e8da">
 <link rel="canonical" href="https://souzamg2014-bot.github.io/site-curso/biblioteca.html">
 <meta property="og:image" content="https://souzamg2014-bot.github.io/site-curso/img/link.jpg">
@@ -59,17 +59,33 @@ Antes de construir, me faça até 3 perguntas. No fim, me diga em uma frase o qu
       <details class="ver-prompt"><summary>A primeira tela de um site</summary><p>Troque o que está entre colchetes e envie com uma foto do seu produto.</p><pre class="prompt" tabindex="0">Refaça a primeira tela do site da minha loja. Eu vendo [produto] para [quem compra].
 
 1. Faça o título ocupar a tela toda e ponha a foto do produto na frente das letras, sem atrapalhar a leitura.
-2. Use cores calmas na página e guarde a cor forte só para o botão de [encomendar].
+2. Use cores calmas na página e guarde a cor forte só para o botão de [encomendar], que abre o meu WhatsApp: [número com DDD].
 3. Mostre na primeira tela a partir de quanto custa e para quantas pessoas serve: [preço e tamanho].
 4. Escreva uma frase que explique como funciona, do jeito que eu falo com cliente: [como você explica no balcão].
 
 Restrições: um arquivo HTML só, que funcione bem no celular. Não invente preço, prazo nem depoimento.
 Antes de construir, me faça até 3 perguntas. Depois, me mostre duas versões para eu escolher.</pre><button class="botao copiar" type="button">Copiar o prompt</button></details>
+      <details class="ver-prompt"><summary>Pesquisa antes de construir</summary><p>Foi com um pedido assim que eu pesquisei o site de clima antes de escrever uma linha. Rode numa IA que abre páginas da internet e leia primeiro o que ela não conseguiu verificar.</p><pre class="prompt" tabindex="0">Tarefa: pesquisa na internet, sem criar nem alterar arquivo. Hoje é [data]. Para cada fato que importa (licença, limite, preço, regra), cite a página e diga que abriu hoje. Se uma página não abrir, diga isso, em vez de responder de memória. Fato errado é pior do que "não verificado".
+
+Contexto: eu não programo, construo com IA. Quero fazer [o projeto, em uma frase]. Ele vai ter: [lista numerada do que você quer]. O projeto serve de [demonstração, uso próprio ou venda], então regra de "uso não comercial" é um risco que precisa ser avisado.
+
+O que eu preciso:
+A. [De onde vêm os dados]: compare pelo menos [opções que você conhece]. Para cada uma: o que cobre, limites, se pede chave, licença, uso comercial e crédito obrigatório. Termine com uma recomendação.
+B. [Repositório ou ferramenta que você quer usar]: o que faz, como roda, licença, o que exige e se parece abandonado.
+C. [A parte mais arriscada do projeto]: opções, limites do plano grátis e o mínimo de segurança e de lei no Brasil.
+D. Skills, repositórios e textos de referência úteis para este projeto. Não invente: se a busca não confirmar, deixe de fora.
+E. De 4 a 6 sites parecidos para aprender, sem copiar. Em cada um, uma coisa que vale observar.
+
+Formato da resposta: comece com um resumo de 10 linhas com o que você recomenda, os 3 maiores riscos e o que não conseguiu verificar. Depois, uma seção por letra, com tabelas curtas.</pre><button class="botao copiar" type="button">Copiar o prompt</button></details>
+      <details class="ver-prompt"><summary>Um número que conta sozinho</summary><p>É o efeito do placar da página inicial. Troque o valor e a frase.</p><pre class="prompt" tabindex="0">Quando o número aparecer na tela, faça ele contar de 0 até [valor], rápido no começo e freando no fim. Use o separador de milhar brasileiro (3.543) e algarismos de largura fixa, para o número não tremer. Embaixo dele, mostre o texto "[o que o número significa]".
+
+Restrições: sem biblioteca externa. A contagem roda uma vez só, quando o número entra na tela. Para quem prefere menos movimento, mostre o número final parado.
+Antes de construir, me faça até 3 perguntas.</pre><button class="botao copiar" type="button">Copiar o prompt</button></details>
       <p class="nota">Quer ver o antes e o depois da sua ideia? <a href="teste.html">Faça o teste grátis</a>, que monta um prompt com uma referência de design.</p>
     </div>
     <div class="etapa" id="repositorios">
       <h3><b>2</b>Guia de repositórios</h3>
-      <p>São 23 projetos abertos, na ordem em que entram num trabalho. Em cada um: o que faz e onde é fácil tropeçar.</p>
+      <p>São 34 projetos abertos. Os 23 primeiros estão na ordem em que entram num trabalho. Em cada um: o que faz e onde é fácil tropeçar.</p>
       <details class="ver-prompt"><summary>1. Pesquisa e contexto (5)</summary><ul class="ferr">
         <li><h4><a href="https://github.com/agentsmd/agents.md" target="_blank" rel="noopener">agentsmd/agents.md</a></h4><p>Um arquivo de texto chamado AGENTS.md, na pasta do projeto, com as regras que toda IA deve ler antes de mexer.</p><p class="autor"><strong>Atenção:</strong> Não traz modelo pronto para site, marca ou oferta. Se o arquivo for ruim, a IA segue coisa ruim. <strong>Licença:</strong> MIT.</p></li>
         <li><h4><a href="https://github.com/google-labs-code/design.md" target="_blank" rel="noopener">google-labs-code/design.md</a></h4><p>Um formato de arquivo que descreve a marca para a IA: cor, letra e espaço, com o motivo de cada escolha. Vem com um programa que confere o arquivo.</p><p class="autor"><strong>Atenção:</strong> Está em versão alpha e vai mudar. Se a marca não foi pensada, o arquivo só organiza a falta. <strong>Licença:</strong> Apache 2.0.</p></li>
@@ -103,6 +119,21 @@ Antes de construir, me faça até 3 perguntas. Depois, me mostre duas versões p
         <li><h4><a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener">cloudflare/security-audit-skill</a></h4><p>Transforma a IA em auditora: ela lê o projeto por partes, e outra IA confere cada achado.</p><p class="autor"><strong>Atenção:</strong> É leitura de código, não prova. Não substitui profissional em sistema com dinheiro ou dado sensível. <strong>Licença:</strong> MIT.</p></li>
         <li><h4><a href="https://github.com/kenryu42/cc-safety-net" target="_blank" rel="noopener">kenryu42/cc-safety-net</a></h4><p>Olha cada ação da IA antes de rodar e bloqueia as que apagam trabalho ou leem senhas.</p><p class="autor"><strong>Atenção:</strong> Não é uma caixa isolada, e pode bloquear algo legítimo. <strong>Licença:</strong> MIT.</p></li>
       </ul></details>
+      <details class="ver-prompt"><summary>6. Do case do clima (8)</summary><ul class="ferr">
+        <li><h4><a href="https://github.com/originalankur/maptoposter" target="_blank" rel="noopener">originalankur/maptoposter</a></h4><p>Gera um pôster minimalista do mapa de qualquer cidade, com ruas, água e parques tirados do OpenStreetMap.</p><p class="autor"><strong>Atenção:</strong> Pede Python 3.11 ou mais novo. O crédito “© OpenStreetMap contributors” é obrigatório e não pode ser cortado da imagem. <strong>Licença:</strong> MIT no código.</p></li>
+        <li><h4><a href="https://github.com/basmilius/meteocons" target="_blank" rel="noopener">basmilius/meteocons</a></h4><p>Ícones de clima animados, em SVG: sol, chuva, nuvem, vento.</p><p class="autor"><strong>Na pesquisa do clima:</strong> o ícone de cada dia da semana. É um arquivo por ícone: carregue só os que usar. <strong>Licença:</strong> MIT.</p></li>
+        <li><h4><a href="https://github.com/tsparticles/tsparticles" target="_blank" rel="noopener">tsparticles/tsparticles</a></h4><p>Partículas configuráveis, como chuva, neve e confete, sem escrever a animação na mão.</p><p class="autor"><strong>Na pesquisa do clima:</strong> opção para a arte animada do tempo. Para uma cena simples, CSS e canvas puros resolvem sem biblioteca. <strong>Licença:</strong> MIT.</p></li>
+        <li><h4><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">ChromeDevTools/chrome-devtools-mcp</a></h4><p>Liga a IA às ferramentas de desenvolvedor do Chrome: ela mede o desempenho e lê os erros da página que acabou de fazer.</p><p class="autor"><strong>Na pesquisa do clima:</strong> conferir a página na etapa Prova. <strong>Licença:</strong> BSD de 3 cláusulas.</p></li>
+        <li><h4><a href="https://github.com/addyosmani/web-quality-skills" target="_blank" rel="noopener">addyosmani/web-quality-skills</a></h4><p>Skills que fazem a IA revisar velocidade e acessibilidade, com base no Lighthouse e nos Core Web Vitals.</p><p class="autor"><strong>Na pesquisa do clima:</strong> a etapa Acabamento. <strong>Licença:</strong> MIT.</p></li>
+        <li><h4><a href="https://github.com/supabase/agent-skills" target="_blank" rel="noopener">supabase/agent-skills</a></h4><p>Skills que ensinam a IA a trabalhar com o Supabase, um serviço de banco de dados e de arquivos.</p><p class="autor"><strong>Na pesquisa do clima:</strong> o banco e as regras de acesso dos comentários. <strong>Licença:</strong> MIT.</p></li>
+        <li><h4><a href="https://github.com/supabase/mcp" target="_blank" rel="noopener">supabase/mcp</a></h4><p>Liga a IA ao seu projeto no Supabase.</p><p class="autor"><strong>Na pesquisa do clima:</strong> criar e conferir as tabelas dos comentários. Comece por um projeto de teste. <strong>Licença:</strong> Apache 2.0.</p></li>
+        <li><h4><a href="https://github.com/cloudflare/skills" target="_blank" rel="noopener">cloudflare/skills</a></h4><p>Skills que ensinam a IA a construir com os serviços da Cloudflare.</p><p class="autor"><strong>Na pesquisa do clima:</strong> o Turnstile, a proteção contra robôs no envio de comentário. <strong>Licença:</strong> Apache 2.0.</p></li>
+      </ul></details>
+      <details class="ver-prompt"><summary>7. Achados das minhas referências (3)</summary><ul class="ferr">
+        <li><h4><a href="https://github.com/kevintngo/looseleaf" target="_blank" rel="noopener">kevintngo/looseleaf</a></h4><p>Componentes de tela com traço de mão, como se tivessem sido desenhados no papel.</p><p class="autor"><strong>Atenção:</strong> Pede React. É um projeto novo. <strong>Licença:</strong> MIT.</p></li>
+        <li><h4><a href="https://github.com/DavidHDev/canvas-ui" target="_blank" rel="noopener">DavidHDev/canvas-ui</a></h4><p>Efeitos 3D e de luz que rodam por cima da página.</p><p class="autor"><strong>Atenção:</strong> Parte dos efeitos só aparece inteira no Chrome. Pode usar nos seus projetos, mas não revender a biblioteca. <strong>Licença:</strong> MIT com Commons Clause.</p></li>
+        <li><h4><a href="https://github.com/Zackriya-Solutions/meetily" target="_blank" rel="noopener">Zackriya-Solutions/meetily</a></h4><p>Transcreve e resume reunião no próprio computador.</p><p class="autor"><strong>Atenção:</strong> Avise quem está na reunião. Se você ligar uma IA na nuvem, o texto sai do computador. <strong>Licença:</strong> MIT na versão da comunidade.</p></li>
+      </ul></details>
       <p class="nota">Informações da documentação de cada projeto, lidas em 27/12/2026. Os projetos são dos autores citados, sem ligação com o meu trabalho. Versões e licenças mudam: abra o repositório antes de usar.</p>
     </div>
     <div class="etapa" id="sites">
@@ -115,7 +146,23 @@ Antes de construir, me faça até 3 perguntas. Depois, me mostre duas versões p
         <li><h4><a href="https://threejs-journey.com" target="_blank" rel="noopener">Three.js Journey</a></h4><p class="autor">Curso de 3D para web. Feito por Bruno Simon</p><p><strong>Repare:</strong> A promessa, o preço e o botão aparecem antes de rolar. Ninguém precisa procurar.</p><p><strong>Peça assim:</strong> “Quero a promessa e o botão juntos, sem precisar rolar a tela.”</p></li>
         <li><h4><a href="https://prompt-motion.com/" target="_blank" rel="noopener">Prompt Motion</a></h4><p class="autor">Biblioteca de vídeos feitos com IA</p><p><strong>Repare:</strong> Você vê o vídeo pronto primeiro. O prompt que fez aquele vídeo fica a um toque.</p><p><strong>Peça assim:</strong> “Quero o resultado em tamanho grande antes de qualquer explicação.”</p></li>
       </ul>
-      <p class="nota">Os sites são dos autores citados. Eu não participei deles, e eles não têm ligação com o meu trabalho.</p>
+      <details class="ver-prompt"><summary>Recursos grátis para montar a arte (7)</summary><ul class="ferr">
+        <li><h4><a href="https://texturelabs.org/" target="_blank" rel="noopener">Texturelabs</a></h4><p>Texturas de papel, metal, granulado e filme para pôr por cima da arte.</p><p class="autor"><strong>Licença:</strong> uso comercial liberado, sem crédito. Não repasse os arquivos e não use com IA de imagem.</p></li>
+        <li><h4><a href="https://haikei.app/" target="_blank" rel="noopener">Haikei</a></h4><p>Fundos e formas em SVG, gerados na hora.</p><p class="autor"><strong>Licença:</strong> a página de perguntas libera uso pessoal e para clientes, sem crédito.</p></li>
+        <li><h4><a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven</a></h4><p>Modelos 3D, texturas e luz de ambiente.</p><p class="autor"><strong>Licença:</strong> CC0. Livre, sem crédito.</p></li>
+        <li><h4><a href="https://www.realtimecolors.com/" target="_blank" rel="noopener">Realtime Colors</a></h4><p>Você testa uma paleta e uma fonte num site de exemplo antes de decidir.</p><p class="autor"><strong>Atenção:</strong> use para escolher cor. O layout do site não é para copiar.</p></li>
+        <li><h4><a href="https://www.fontshare.com/" target="_blank" rel="noopener">Fontshare</a></h4><p>Fontes para título e texto.</p><p class="autor"><strong>Licença:</strong> uso comercial liberado. Confira a licença de cada fonte e passe o link, nunca o arquivo.</p></li>
+        <li><h4><a href="https://undraw.co/" target="_blank" rel="noopener">unDraw</a></h4><p>Ilustrações simples para tela e aula.</p><p class="autor"><strong>Licença:</strong> uso comercial liberado, sem crédito. Não repasse em pacote e não use para treinar IA.</p></li>
+        <li><h4><a href="https://ambientcg.com/" target="_blank" rel="noopener">ambientCG</a></h4><p>Materiais como metal, madeira e tecido para cenas em 3D.</p><p class="autor"><strong>Licença:</strong> CC0. Livre, sem crédito.</p></li>
+      </ul></details>
+      <details class="ver-prompt"><summary>Leituras sobre como pedir bem (5)</summary><ul class="ferr">
+        <li><h4><a href="https://addyosmani.com/blog/good-spec/" target="_blank" rel="noopener">How to write a good spec for AI agents</a></h4><p>Addy Osmani</p><p class="autor"><strong>A ideia:</strong> comece por uma visão curta, deixe a IA expandir numa especificação que você revisa e entregue uma tarefa por vez.</p></li>
+        <li><h4><a href="https://harper.blog/2025/02/16/my-llm-codegen-workflow-atm/" target="_blank" rel="noopener">My LLM codegen workflow atm</a></h4><p>Harper Reed</p><p class="autor"><strong>A ideia:</strong> a IA entrevista você até a conversa virar uma especificação. Depois, um plano de passos pequenos e testados.</p></li>
+        <li><h4><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Best practices for Claude Code</a></h4><p>Anthropic</p><p class="autor"><strong>A ideia:</strong> peça para a IA entrevistar você, guarde a especificação num arquivo e construa numa conversa nova a partir dele.</p></li>
+        <li><h4><a href="https://claude.com/blog/improving-frontend-design-through-skills" target="_blank" rel="noopener">Improving frontend design through Skills</a></h4><p>Anthropic</p><p class="autor"><strong>A ideia:</strong> a IA cai no visual seguro. Orientação específica de letra, cor, movimento e fundo resolve.</p></li>
+        <li><h4><a href="https://vercel.com/design/guidelines" target="_blank" rel="noopener">Web Interface Guidelines</a></h4><p>Vercel</p><p class="autor"><strong>A ideia:</strong> uma lista viva de boas práticas de interação, animação, formulário e desempenho.</p></li>
+      </ul></details>
+      <p class="nota">Os sites e os textos são dos autores citados. Eu não participei deles, e eles não têm ligação com o meu trabalho. As leituras estão em inglês. Licenças lidas em 26 e 27/12/2026: elas mudam, confira antes de usar.</p>
     </div>
   </div>
 </section>

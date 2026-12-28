@@ -8,10 +8,11 @@ Página para quem chega pelo Instagram, quase sempre no celular. Ela vende uma i
 | --- | --- |
 | `index.html` | A página inteira, com os textos |
 | `estilo.css` | O visual. O bloco `@media(min-width:900px)` é o computador |
-| `pagina.js` | Arrastar para comparar, a roda que se abre, os passos com a rolagem e a barra do celular |
+| `pagina.js` | A cena da capa que reage ao mouse, a palavra que troca, a fila em conversa, o placar, arrastar para comparar, a roda que se abre, os passos com a rolagem e a barra do celular |
 | `dados.js` | WhatsApp que recebe a fila e dados de quem vende |
 | `teste.html`, `teste.css`, `teste.js` | A página do teste grátis, com o prompt e as referências |
-| `biblioteca.html` | A biblioteca aberta: prompts para copiar, guia de repositórios e sites de referência. Usa o `estilo.css` e o `teste.css`; o pouco que é só dela está dentro da própria página |
+| `biblioteca.html` | A biblioteca aberta: prompts para copiar, guia de repositórios, recursos grátis, leituras e sites de referência. Usa o `estilo.css` e o `teste.css`; o pouco que é só dela está dentro da própria página |
+| `img/cena/`, `img/mascote.webp` | Os objetos da cena da capa e o robô, mascote do site |
 | `img/roda/` | Quadros da roda: `c00` a `c24` em 3D e `r00` a `r24` a lápis, só os pares |
 | `fontes/` | Anton e Archivo, com as licenças |
 
@@ -21,13 +22,13 @@ Na pasta do projeto, rode `python -m http.server 8000` (ou `npx serve`) e abra `
 
 ## Ordem da página
 
-1. Abertura: "Tire seu projeto do papel" e a pergunta "Onde está o seu projeto hoje?"
+1. Abertura: o título com a palavra que troca, a cena com o robô atrás das letras e quatro frases de dor que já preenchem a fila
 2. Dois caminhos: ainda no papel e já existe. Os dois levam para a fila, e a consultoria fica embaixo
 3. "É só pedir pra IA? Só que não": o site da oficina ganha uma parte por passo
 4. Projetos: DTFio by Flekka, Friva e quem faz
 5. O que se constrói na turma, o Método MG em cinco etapas, o que vem e o que não vem
-6. A fila: oito perguntas que viram uma mensagem no WhatsApp
-7. Perguntas e convite final
+6. A fila: oito perguntas, uma por vez, que montam a "Ficha do projeto" e viram uma mensagem no WhatsApp
+7. Perguntas e o fecho com o ingresso. O placar de 39 e 16 dias fica antes da fila
 
 ## Como mudar
 
