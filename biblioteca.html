@@ -81,6 +81,30 @@ Formato da resposta: comece com um resumo de 10 linhas com o que você recomenda
 
 Restrições: sem biblioteca externa. A contagem roda uma vez só, quando o número entra na tela. Para quem prefere menos movimento, mostre o número final parado.
 Antes de construir, me faça até 3 perguntas.</pre><button class="botao copiar" type="button">Copiar o prompt</button></details>
+      <details class="ver-prompt"><summary>Um objeto montado peça por peça, em 3D</summary><p>É a animação do robô. Troque o que está entre colchetes pelo seu objeto e pelas suas cores. Testei em 28/12/2026 com o robô: saiu funcionando na primeira resposta, em um arquivo só. Precisa de internet para abrir, porque o Three.js vem de fora.</p><pre class="prompt" tabindex="0">Tarefa: uma animação 3D em que [objeto, com as partes que ele tem] é montado peça por peça. Entregue um arquivo HTML só, que abre no navegador com dois cliques.
+
+Antes de escrever código, me mostre a lista de peças na ordem de montagem, de dentro para fora (de 12 a 20 peças, incluindo o que fica escondido por dentro), e espere o meu sim.
+
+Como construir:
+- Use o Three.js versão 0.188.0 por import map, apontando para cdn.jsdelivr.net. Nenhuma outra biblioteca e nenhum modelo 3D baixado.
+- Modele cada peça com formas simples: caixa de canto arredondado, cilindro, esfera, cápsula.
+- Cores: [cor principal], [segunda cor] e preto. Material com brilho de plástico e de metal, luz de estúdio (RoomEnvironment) e sombra suave no chão.
+- Cada peça tem três posições: longe (de onde ela chega voando e girando), no lugar, e aberta (afastada do centro, para a vista explodida).
+
+A animação, nesta ordem:
+1. Montagem: as peças chegam uma depois da outra, de dentro para fora. Cada uma passa um pouco do ponto e volta para o encaixe.
+2. Pausa com o objeto pronto.
+3. Vista explodida: as peças se afastam e mostram o que tem dentro. Pausa.
+4. Fecha de novo e recomeça.
+A câmera gira devagar o tempo todo e se afasta na vista explodida, para nenhuma peça sair do quadro.
+
+Regras:
+- A animação inteira é uma função irPara(segundos), que põe a cena no estado daquele instante, sem depender do quadro anterior. Deixe ela em window.montagem. Assim eu toco em laço, ligo na rolagem da página ou gravo quadro a quadro.
+- Fundo transparente no 3D, com um degradê claro no CSS da página, para eu trocar pelo fundo do meu site ou do meu post.
+- Funciona em pé (celular) e deitado: ajuste a câmera pela proporção da tela.
+- Se a pessoa pediu menos movimento no sistema (prefers-reduced-motion), mostre o objeto pronto e parado.
+
+No fim, diga o que eu mudo no arquivo para trocar as cores, os tempos e a ordem das peças.</pre><button class="botao copiar" type="button">Copiar o prompt</button></details>
       <p class="nota">Quer ver o antes e o depois da sua ideia? <a href="teste.html">Faça o teste grátis</a>, que monta um prompt com uma referência de design.</p>
     </div>
     <div class="etapa" id="repositorios">
