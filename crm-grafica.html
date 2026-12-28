@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>CRM da gráfica · modelo educacional</title>
+<style>
+:root{--fundo:#0b0b0d;--cartao:#16161a;--cartao2:#1e1e23;--linha:#2b2b32;--txt:#f4f0e9;--fraco:#a8a297;
+  --laranja:#ff5a00;--atraso:#ff4d4f;--hoje:#ff8a3d;--entrega:#ffc24a;--ok:#3ddc97;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#050506}
+body{overflow-wrap:anywhere;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--txt);background:var(--fundo);
+  max-width:480px;min-height:100dvh;margin:0 auto;padding:0 14px 150px;position:relative}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--laranja);outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+header{position:sticky;top:0;z-index:5;background:linear-gradient(var(--fundo) 80%,transparent);padding:16px 0 12px;display:flex;align-items:center;gap:10px}
+header h1{font-size:24px;font-weight:800;letter-spacing:-.02em;flex:1}
+header span{color:var(--fraco);font-size:13px}
+.redondo{width:44px;height:44px;border-radius:50%;background:var(--cartao2);display:grid;place-items:center}
+
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}
+.chips button{background:var(--cartao);border:1px solid var(--linha);border-radius:12px;padding:9px 4px 8px;text-align:center;font-size:11.5px;color:var(--fraco)}
+.chips b{display:block;font-size:20px;line-height:1.1;color:var(--txt);font-variant-numeric:tabular-nums}
+
+.sec{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--fraco));margin:18px 2px 8px}
+.sec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,var(--fraco))}
+.sec em{font-style:normal;margin-left:auto;background:var(--cartao2);color:var(--txt);border-radius:20px;padding:1px 9px;font-size:12px;letter-spacing:0}
+
+.l{display:flex;align-items:stretch;background:var(--cartao);border:1px solid var(--linha);border-left:4px solid var(--c,var(--linha));border-radius:12px;margin-bottom:8px;overflow:hidden}
+.l .abre{flex:1;min-width:0;text-align:left;padding:10px 6px 10px 12px}
+.l b{display:block;font-size:15.5px;font-weight:700}
+.l i{display:block;font-style:normal;font-size:13px;color:var(--fraco)}
+.l i.passo{color:var(--txt)}.l i.passo u{text-decoration:none;color:var(--c,var(--fraco));font-weight:700}
+.l .zap{width:62px;flex:none;display:grid;place-items:center;align-content:center;gap:2px;color:var(--ok);font-size:11px;font-weight:700;border-left:1px solid var(--linha)}
+.l .zap svg{width:22px;height:22px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;padding:1px 6px;border-radius:5px;margin-right:6px;vertical-align:2px;background:var(--c);color:#111}
+.tag.v{background:none;color:var(--entrega);box-shadow:inset 0 0 0 1.5px var(--entrega)}
+.atraso{--c:var(--atraso)}.ehoje{--c:var(--hoje)}.entrega{--c:var(--entrega)}
+
+.abas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.abas button{flex:none;min-height:44px;border:1px solid var(--linha);border-radius:22px;padding:7px 13px;font-size:13px;color:var(--fraco);background:var(--cartao)}
+.abas button[aria-pressed=true]{background:var(--laranja);border-color:var(--laranja);color:#111;font-weight:700}
+.acoes{display:flex;gap:8px;padding:0 12px 11px}
+.c{background:var(--cartao);border:1px solid var(--linha);border-left:4px solid var(--c,var(--linha));border-radius:12px;margin-bottom:8px}
+.c .abre{display:block;width:100%;text-align:left;padding:11px 12px 9px}
+.c b{display:block;font-size:15.5px}.c i{display:block;font-style:normal;font-size:13px;color:var(--fraco)}
+.c i.passo{color:var(--txt)}.c i.passo u{text-decoration:none;color:var(--c,var(--fraco));font-weight:700}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 14px;border-radius:11px;font-weight:700;font-size:14px;background:var(--cartao2);border:1px solid var(--linha);text-decoration:none;color:var(--txt)}
+.bt svg{width:18px;height:18px}
+.bt.p{background:var(--laranja);border-color:var(--laranja);color:#111}
+.bt.z{color:var(--ok)}.bt.perigo{color:var(--atraso)}
+.acoes .bt{flex:1;min-height:44px;font-size:13px;padding:0 8px;white-space:nowrap}
+
+.vazio{text-align:center;padding:46px 18px;color:var(--fraco)}
+.vazio strong{display:block;color:var(--txt);font-size:19px;margin-bottom:8px}
+.vazio .bt{margin-top:18px}
+.aviso{display:flex;align-items:center;gap:10px;background:#2a1a0c;border:1px solid #5a3413;color:#ffcf9f;border-radius:12px;padding:9px 12px;font-size:13px;margin-bottom:12px}
+.aviso button{margin-left:auto;min-height:44px;padding:0 4px;font-weight:700;text-decoration:underline;white-space:nowrap}
+.nota{font-size:12.5px;color:var(--fraco);text-align:center;margin:26px 8px 0;line-height:1.5}
+.nota button{padding:13px 6px;margin:-13px 0;color:var(--hoje);font-weight:700;text-decoration:underline}
+
+.res{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:14px;margin-bottom:10px}
+.res h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--fraco);margin-bottom:10px}
+.res .grande{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--hoje)}
+.res p{font-size:13px;color:var(--fraco)}
+.barra{display:grid;grid-template-columns:128px 1fr 26px;align-items:center;gap:8px;font-size:13.5px;padding:4px 0}
+.barra span{height:8px;border-radius:4px;background:var(--cartao2);overflow:hidden}
+.barra span i{display:block;height:100%;background:var(--c,var(--laranja));border-radius:4px}
+.barra b{text-align:right;font-variant-numeric:tabular-nums}
+
+.fab{position:fixed;right:max(14px,calc(50% - 226px));bottom:calc(76px + env(safe-area-inset-bottom));min-height:52px;padding:0 20px;border-radius:26px;font-size:15.5px;box-shadow:0 8px 24px #000c}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);display:flex;background:#111114;border-top:1px solid var(--linha);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;display:grid;justify-items:center;gap:2px;padding:9px 0 10px;font-size:11.5px;color:var(--fraco)}
+nav button[aria-current=page]{color:var(--laranja);font-weight:700}
+
+dialog{margin:auto auto 0;width:100%;max-width:480px;max-height:92dvh;overflow:auto;background:var(--cartao);color:var(--txt);border:1px solid var(--linha);border-bottom:0;border-radius:20px 20px 0 0;padding:18px 16px 22px}
+dialog::backdrop{background:#000b}
+dialog h2{font-size:19px;font-weight:800;margin-bottom:12px;padding-right:44px}
+dialog .x{position:absolute;right:12px;top:12px}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--fraco);margin-bottom:10px}
+label small{font-weight:400;font-size:12px}
+::placeholder{color:#9a948a;opacity:1}
+.l :focus-visible,.abas :focus-visible,.chips :focus-visible{outline-offset:-2px}
+input,select,textarea{display:block;width:100%;margin-top:4px;min-height:44px;padding:9px 11px;background:var(--fundo);border:1px solid var(--linha);border-radius:10px;font-size:16px;color:var(--txt)}
+textarea{min-height:74px;resize:vertical}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.erro{background:#3a1215;border:1px solid var(--atraso);color:#ffd5d5;border-radius:10px;padding:9px 12px;font-size:13.5px;margin-bottom:12px}
+.erro li{margin-left:16px}
+.pe{display:flex;gap:8px;margin-top:6px}.pe .bt{flex:1}.pe .bt.perigo{flex:none}
+.hist{font-size:12.5px;color:var(--fraco);margin-top:14px;border-top:1px solid var(--linha);padding-top:10px}
+.menu .bt{width:100%;justify-content:flex-start;margin-bottom:8px;font-weight:600}
+.menu p,.sobre p,.sobre li{font-size:13.5px;color:var(--fraco);margin-bottom:8px}
+.sobre li{margin-left:18px}.sobre li b{color:var(--txt)}
+.lx{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--linha);padding:8px 0;font-size:14px}
+.lx span{flex:1;min-width:0}.lx .bt{min-height:44px;font-size:13px;padding:0 10px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="titulo">Para hoje</h1><span id="data"></span>
+  <button class="redondo" data-abre="dMenu" aria-label="Cópia, lixeira e mais opções"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+</header>
+
+<main id="tela"></main>
+
+<p class="nota">Modelo educacional. Para usar na sua empresa, alguns pontos precisam de ajuste. <button data-abre="dSobre">Ver o que ajustar</button></p>
+
+<button class="bt p fab" id="novo"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo pedido</button>
+
+<nav aria-label="Telas">
+  <button data-aba="hoje"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Hoje</button>
+  <button data-aba="etapas"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/></svg>Etapas</button>
+  <button data-aba="resumo"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Resumo</button>
+</nav>
+
+<dialog id="dPedido" aria-labelledby="tPedido">
+  <button class="redondo x" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="tPedido">Novo pedido</h2>
+  <form id="form" novalidate>
+    <div class="erro" id="erro" role="alert" hidden></div>
+    <label>Nome do cliente<input name="nome" autocomplete="off" maxlength="80"></label>
+    <label>WhatsApp, com DDD<input name="zap" type="tel" inputmode="tel" autocomplete="off" placeholder="(11) 90000-0000" maxlength="20"></label>
+    <label>O que pediu<input name="pedido" autocomplete="off" maxlength="120" placeholder="50 camisetas com estampa na frente"></label>
+    <div class="duas">
+      <label>Quantidade <small>(opcional)</small><input name="qtd" inputmode="numeric" autocomplete="off" maxlength="9"></label>
+      <label>Valor do orçamento, em R$<input name="valor" inputmode="decimal" autocomplete="off" maxlength="14" placeholder="1.450,00"></label>
+    </div>
+    <label>Etapa<select name="etapa"></select></label>
+    <label id="lMotivo" hidden>Por que perdeu?<select name="motivo"></select></label>
+    <label>Próximo passo<input name="passo" autocomplete="off" maxlength="80" placeholder="Mandar orçamento"></label>
+    <div class="duas">
+      <label>Quando voltar a falar<input name="passoData" type="date" min="2000-01-01" max="2100-12-31"></label>
+      <label>Prazo de entrega<input name="prazo" type="date" min="2000-01-01" max="2100-12-31"></label>
+    </div>
+    <label>Observação <small>(opcional)</small><textarea name="obs" maxlength="500"></textarea></label>
+    <div class="pe">
+      <button type="button" class="bt perigo" id="apagar" aria-label="Apagar pedido"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+      <button type="submit" class="bt p">Salvar</button>
+    </div>
+    <div class="hist" id="hist"></div>
+  </form>
+</dialog>
+
+<dialog id="dZap" aria-labelledby="tZap">
+  <button class="redondo x" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="tZap">Mensagem pronta</h2>
+  <label>Confira o texto antes de enviar. O CRM só abre a conversa: quem envia é você.<textarea id="zapTexto" rows="4"></textarea></label>
+  <div class="pe">
+    <button class="bt" id="zapCopia">Copiar texto</button>
+    <a class="bt p" id="zapAbre" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+  </div>
+</dialog>
+
+<dialog id="dMenu" class="menu" aria-labelledby="tMenu">
+  <button class="redondo x" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="tMenu">Seus dados</h2>
+  <p>Os pedidos ficam só neste aparelho, dentro do navegador. Se você limpar o navegador, eles somem. Baixe a cópia de vez em quando.</p>
+  <button class="bt" id="baixar"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Baixar a cópia dos pedidos</button>
+  <button class="bt" id="trazer"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg>Trazer a cópia de volta</button>
+  <input type="file" id="arquivo" accept=".json,application/json" hidden>
+  <button class="bt" id="planilha"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/></svg>Exportar em planilha</button>
+  <button class="bt" data-abre="dLixeira"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span id="rLixeira">Lixeira</span></button>
+  <button class="bt" id="exemplos"></button>
+  <button class="bt" data-abre="dSobre">Sobre este modelo</button>
+</dialog>
+
+<dialog id="dLixeira" aria-labelledby="tLixeira">
+  <button class="redondo x" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="tLixeira">Lixeira</h2>
+  <div id="lixeira"></div>
+</dialog>
+
+<dialog id="dSobre" class="sobre" aria-labelledby="tSobre">
+  <button class="redondo x" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="tSobre">Sobre este modelo</h2>
+  <p>Este CRM é um modelo educacional. Ele mostra como começar: um pedido não se perde quando tem etapa, próximo passo e data. Para usar na sua empresa, ajuste antes:</p>
+  <ul>
+    <li><b>Os dados ficam em um aparelho só.</b> Para usar em dois aparelhos ou em equipe, o projeto precisa de banco na internet e login.</li>
+    <li><b>A cópia é manual.</b> Em uma empresa, ela precisa ser automática.</li>
+    <li><b>Não tem login.</b> Quem abre este aparelho vê todos os pedidos.</li>
+    <li><b>As etapas, os campos e os avisos são de uma gráfica de exemplo.</b> Os do seu negócio são outros.</li>
+    <li><b>Nome e telefone de cliente são dados pessoais.</b> Confirme com quem entende do assunto o que a lei pede no seu caso.</li>
+  </ul>
+</dialog>
+
+<script>
+const ETAPAS = ['Novo', 'Orçamento enviado', 'Aprovado', 'Em produção', 'Entregue', 'Perdido'];
+const CURTO = { 'Orçamento enviado': 'Orçamento', 'Em produção': 'Produção' };
+const ABERTAS = ETAPAS.slice(0, 4);
+const MOTIVOS = ['Preço', 'Prazo', 'Sumiu', 'Outro'];
+const CHAVE = 'crm-grafica-v1';
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const hoje = () => iso(new Date());
+const maisDias = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+const dias = (de, ate) => Math.round((Date.parse(ate + 'T00:00') - Date.parse(de + 'T00:00')) / 864e5);
+const dm = (d) => d ? d.slice(8) + '/' + d.slice(5, 7) : '';
+const dma = (d) => d ? dm(d) + '/' + d.slice(0, 4) : '';
+// Número como a pessoa escreve no Brasil: 1450, 1.450 e 1.450,00 são o mesmo valor. O que não der para entender vira NaN.
+function numero(t) {
+  t = String(t ?? '').trim().replace(/^R\$\s*/i, '');
+  if (t === '') return '';
+  if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.'); else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  return /^\d+(\.\d+)?$/.test(t) ? Number(t) : NaN;
+}
+const reais = (v) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: Number(v) % 1 ? 2 : 0 });
+const fone = (n) => n.length < 10 ? n : '(' + n.slice(0, 2) + ') ' + n.slice(2, -4) + '-' + n.slice(-4);
+const soNumeros = (t) => { const n = String(t ?? '').replace(/\D/g, ''); return n.length > 11 && n.startsWith('55') ? n.slice(2) : n; };
+
+let pedidos = [], aba = 'hoje', etapaAba = 'Novo', editando = null, salvou = true, ilegivel = false, diaDesenhado = '';
+function lerLista(texto) { const j = JSON.parse(texto); return limpar(Array.isArray(j) ? j : j && j.pedidos); }
+try { pedidos = lerLista(localStorage.getItem(CHAVE) || '[]'); }
+catch (e) {   // o que não deu para ler é separado em outra chave antes de qualquer gravação, para não ser perdido
+  try { const bruto = localStorage.getItem(CHAVE); if (bruto) { localStorage.setItem(CHAVE + '-ilegivel', bruto); ilegivel = true; } } catch (e2) {}
+}
+
+function gravar() {
+  try { localStorage.setItem(CHAVE, JSON.stringify(pedidos)); salvou = true; } catch (e) { salvou = false; }
+  desenhar();
+}
+
+// Só entra o que tem cara de pedido. Vale para o que está guardado e para a cópia que a pessoa traz de volta.
+function limpar(lista) {
+  if (!Array.isArray(lista)) throw new Error('formato');
+  const vistos = new Set(), num = (v) => { v = v === '' || v == null ? '' : Number(v); return Number.isFinite(v) && v > 0 ? v : ''; };
+  return lista.filter((p) => p && typeof p === 'object' && typeof p.nome === 'string').map((p) => {
+    let id = String(p.id || ''); if (!id || vistos.has(id)) id = novoId(); vistos.add(id);
+    return { id, nome: p.nome, zap: soNumeros(p.zap), pedido: String(p.pedido ?? ''), qtd: num(p.qtd), valor: num(p.valor),
+      passo: String(p.passo ?? ''), passoData: dataOk(p.passoData), prazo: dataOk(p.prazo), obs: String(p.obs ?? ''),
+      etapa: ETAPAS.includes(p.etapa) ? p.etapa : 'Novo', motivo: MOTIVOS.includes(p.motivo) ? p.motivo : '',
+      hist: Array.isArray(p.hist) ? p.hist.filter((h) => h && ETAPAS.includes(h.etapa)).map((h) => ({ etapa: h.etapa, em: dataOk(h.em) })) : [],
+      apagado: p.apagado === true, exemplo: p.exemplo === true };
+  });
+}
+function dataOk(d) { return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : ''; }
+function novoId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+// As três regras de aviso da ficha, num lugar só.
+function situacao(p, h = hoje()) {
+  const aberto = ABERTAS.includes(p.etapa);
+  const falta = aberto && p.prazo ? dias(h, p.prazo) : null;
+  return {
+    aberto,
+    atrasado: aberto && !!p.passoData && p.passoData < h,
+    eHoje: aberto && p.passoData === h,
+    entrega: falta !== null && falta <= 2 ? falta : null,
+  };
+}
+
+// O que falta para o pedido poder ficar na etapa escolhida.
+function faltas(p) {
+  const f = [], n = ETAPAS.indexOf(p.etapa);
+  if (!p.nome.trim()) f.push('Falta o nome do cliente.');
+  const z = soNumeros(p.zap);
+  if (z.length < 10 || z.length > 11 || (!p.exemplo && !(Number(z.slice(0, 2)) >= 11))) f.push('O WhatsApp precisa do DDD e do número: 10 ou 11 dígitos.');
+  if (!p.pedido.trim()) f.push('Falta dizer o que o cliente pediu.');
+  if (n <= 3 && (!p.passo.trim() || !p.passoData)) f.push('Falta o próximo passo e o dia dele. É isso que impede o pedido de se perder.');
+  if (n >= 1 && n <= 4 && !(Number(p.valor) > 0)) f.push('Falta o valor do orçamento. Ele é pedido a partir de "Orçamento enviado".');
+  if (n >= 2 && n <= 4 && !p.prazo) f.push('Falta o prazo de entrega. Ele é pedido a partir de "Aprovado".');
+  if (p.etapa === 'Perdido' && !p.motivo) f.push('Escolha por que o pedido foi perdido.');
+  if (p.valor !== '' && !(Number.isFinite(p.valor) && p.valor >= 0)) f.push('Não entendi o valor. Escreva como 1450 ou 1.450,00.');
+  if (p.qtd !== '' && !(Number.isInteger(p.qtd) && p.qtd >= 0)) f.push('A quantidade é um número inteiro, como 50.');
+  if ([p.passoData, p.prazo].some((d) => d && (!dataOk(d) || d < '2000-01-01' || d > '2100-12-31'))) f.push('Confira o ano das datas.');
+  return f;
+}
+
+function mensagem(p) {
+  const oi = 'Oi, ' + p.nome.trim().split(' ')[0] + '! Tudo bem?';
+  return ABERTAS.includes(p.etapa) ? oi + ' Passando para saber se posso seguir com o seu pedido: ' + p.pedido.trim().replace(/[.!?\s]+$/, '') + '.' : oi;
+}
+function linkZap(p, texto) { return 'https://wa.me/55' + soNumeros(p.zap) + '?text=' + encodeURIComponent(texto); }
+
+const vivos = () => pedidos.filter((p) => !p.apagado);
+const achar = (id) => pedidos.find((p) => p.id === id);
+
+function selos(p, s) {
+  let t = '';
+  if (s.atrasado) t += '<span class="tag atraso">ATRASADO</span>';
+  if (s.entrega !== null) t += '<span class="tag v">' + (s.entrega < 0 ? 'PRAZO VENCEU' : s.entrega === 0 ? 'ENTREGA HOJE' : s.entrega === 1 ? 'ENTREGA AMANHÃ' : 'ENTREGA EM 2 DIAS') + '</span>';
+  return t;
+}
+function quando(p, s) {
+  if (!s.aberto) return p.etapa === 'Perdido' ? 'Motivo: ' + esc(p.motivo) : 'Entregue';
+  return esc(p.passo) + ' · <u>' + (s.atrasado ? 'era ' + dm(p.passoData) : s.eHoje ? 'hoje' : dm(p.passoData)) + '</u>';
+}
+const classe = (s) => s.atrasado ? 'atraso' : s.eHoje ? 'ehoje' : s.entrega !== null ? 'entrega' : '';
+const detalhe = (p) => esc(p.pedido) + (p.valor ? ' · ' + reais(p.valor) : '');
+const iconeZap = '<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.9A8 8 0 1 1 21 12z"/></svg>';
+
+function linha(p) {
+  const s = situacao(p);
+  return '<article class="l ' + classe(s) + '"><button class="abre" data-edita="' + esc(p.id) + '"><b>' + selos(p, s) + esc(p.nome) + '</b><i>' + detalhe(p) +
+    ' · ' + esc(CURTO[p.etapa] || p.etapa) + '</i><i class="passo">' + quando(p, s) + '</i></button>' +
+    '<button class="zap" data-zap="' + esc(p.id) + '" aria-label="WhatsApp: mensagem pronta para ' + esc(p.nome) + '">' + iconeZap + 'WhatsApp</button></article>';
+}
+function cartao(p) {
+  const s = situacao(p), n = ETAPAS.indexOf(p.etapa);
+  return '<article class="c ' + classe(s) + '"><button class="abre" data-edita="' + esc(p.id) + '"><b>' + selos(p, s) + esc(p.nome) + '</b><i>' + detalhe(p) +
+    '</i><i class="passo">' + quando(p, s) + '</i></button><div class="acoes"><button class="bt z" data-zap="' + esc(p.id) + '">' + iconeZap + 'Mensagem pronta</button>' +
+    (n < 4 ? '<button class="bt" data-avanca="' + esc(p.id) + '">' + esc(CURTO[ETAPAS[n + 1]] || ETAPAS[n + 1]) + ' ›</button>' : '') + '</div></article>';
+}
+function secao(titulo, cor, lista) {
+  return lista.length ? '<h2 class="sec ' + cor + '">' + titulo + '<em>' + lista.length + '</em></h2>' + lista.map(linha).join('') : '';
+}
+
+function desenhar() {
+  const v = vivos(), porData = (a, b) => (a.passoData || '9').localeCompare(b.passoData || '9');
+  let h = '';
+  diaDesenhado = hoje();
+  if (ilegivel) h += '<div class="aviso" role="alert">Não consegui ler os pedidos guardados neste navegador. O conteúdo antigo foi separado e não foi apagado. Se você tem uma cópia, traga de volta em Seus dados.</div>';
+  if (!salvou) h += '<div class="aviso" role="alert">Este navegador não deixou guardar os pedidos. Baixe a cópia agora, em Seus dados.</div>';
+  if (v.some((p) => p.exemplo)) h += '<div class="aviso">Pedidos de exemplo, com dados fictícios.<button data-exemplos>Apagar exemplos</button></div>';
+  $('#data').textContent = new Date().toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' });
+  document.querySelectorAll('nav button').forEach((b) => b.dataset.aba === aba ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+
+  if (!v.length) {
+    $('#titulo').textContent = 'Pedidos';
+    h += '<div class="vazio"><strong>Nenhum pedido ainda</strong>Chegou uma mensagem pedindo orçamento? Toque em "Novo pedido" e anote o nome, o WhatsApp e o que o cliente quer.<br><button class="bt" data-exemplos>Ver com pedidos de exemplo</button></div>';
+  } else if (aba === 'hoje') {
+    $('#titulo').textContent = 'Para hoje';
+    const ab = v.filter((p) => ABERTAS.includes(p.etapa)).sort(porData), st = new Map(ab.map((p) => [p, situacao(p)]));
+    if (ab.length && !ab.some((p) => st.get(p).atrasado || st.get(p).eHoje)) h += '<div class="aviso" style="background:#0f241b;border-color:#1f5a41;color:#b6f2d6">Nada atrasado e nada marcado para hoje.</div>';
+    h += '<div class="chips">' + ABERTAS.map((e) => '<button data-etapa="' + e + '"><b>' + ab.filter((p) => p.etapa === e).length + '</b>' + (CURTO[e] || e) + '</button>').join('') + '</div>';
+    const at = ab.filter((p) => st.get(p).atrasado), hj = ab.filter((p) => st.get(p).eHoje);
+    const en = ab.filter((p) => !st.get(p).atrasado && !st.get(p).eHoje && st.get(p).entrega !== null);
+    const dp = ab.filter((p) => !at.includes(p) && !hj.includes(p) && !en.includes(p));
+    h += secao('Atrasados', 'atraso', at) + secao('Hoje', 'ehoje', hj) + secao('Entrega chegando', 'entrega', en) + secao('Depois', '', dp);
+    if (!ab.length) h += '<div class="vazio"><strong>Nada em aberto</strong>Todos os pedidos estão entregues ou perdidos.</div>';
+  } else if (aba === 'etapas') {
+    $('#titulo').textContent = 'Etapas';
+    const da = v.filter((p) => p.etapa === etapaAba).sort(porData);
+    h += '<div class="abas">' + ETAPAS.map((e) => '<button data-etapa="' + e + '" aria-pressed="' + (e === etapaAba) + '">' + e + ' ' + v.filter((p) => p.etapa === e).length + '</button>').join('') + '</div>';
+    h += da.length ? da.map(cartao).join('') : '<div class="vazio">Nenhum pedido em "' + etapaAba + '".</div>';
+  } else {
+    $('#titulo').textContent = 'Resumo';
+    const orc = v.filter((p) => p.etapa === 'Orçamento enviado'), max = Math.max(1, ...ETAPAS.map((e) => v.filter((p) => p.etapa === e).length));
+    const perdidos = v.filter((p) => p.etapa === 'Perdido');
+    h += '<section class="res"><h2>Em orçamentos abertos</h2><div class="grande">' + reais(orc.reduce((t, p) => t + (Number(p.valor) || 0), 0)) + '</div><p>' + orc.length + (orc.length === 1 ? ' pedido esperando' : ' pedidos esperando') + ' resposta do cliente.</p></section>';
+    h += '<section class="res"><h2>Pedidos em cada etapa</h2>' + ETAPAS.map((e) => { const q = v.filter((p) => p.etapa === e).length;
+      return '<div class="barra"' + (e === 'Perdido' ? ' style="--c:var(--atraso)"' : e === 'Entregue' ? ' style="--c:var(--ok)"' : '') + '>' + e + '<span><i style="width:' + (q / max * 100) + '%"></i></span><b>' + q + '</b></div>'; }).join('') + '</section>';
+    h += '<section class="res"><h2>Por que perdeu</h2>' + (perdidos.length ? MOTIVOS.map((m) => { const q = perdidos.filter((p) => p.motivo === m).length;
+      return q ? '<div class="barra" style="--c:var(--atraso)">' + m + '<span><i style="width:' + (q / perdidos.length * 100) + '%"></i></span><b>' + q + '</b></div>' : ''; }).join('') : '<p>Nenhum pedido perdido.</p>') + '</section>';
+  }
+  $('#tela').innerHTML = h;
+  const lx = pedidos.filter((p) => p.apagado);
+  $('#rLixeira').textContent = 'Lixeira (' + lx.length + ')';
+  $('#exemplos').textContent = v.some((p) => p.exemplo) ? 'Apagar os pedidos de exemplo' : 'Carregar pedidos de exemplo';
+  $('#lixeira').innerHTML = lx.length ? lx.map((p) => '<div class="lx"><span><b>' + esc(p.nome) + '</b><br>' + esc(p.pedido) + '</span><button class="bt" data-restaura="' + esc(p.id) + '">Restaurar</button><button class="bt perigo" data-some="' + esc(p.id) + '">Apagar de vez</button></div>').join('') : '<p style="color:var(--fraco)">A lixeira está vazia.</p>';
+}
+
+function abrirPedido(p, etapa) {
+  editando = p || null;
+  const f = $('#form'), d = p || { etapa: 'Novo', passoData: hoje() };
+  for (const c of ['nome', 'pedido', 'passo', 'passoData', 'prazo', 'obs']) f[c].value = d[c] ?? '';
+  f.qtd.value = d.qtd ?? ''; f.valor.value = String(d.valor ?? '').replace('.', ',');
+  f.zap.value = fone(d.zap || '');
+  f.etapa.value = etapa || d.etapa; f.motivo.value = d.motivo || '';
+  $('#tPedido').textContent = p ? 'Pedido de ' + p.nome : 'Novo pedido';
+  $('#apagar').hidden = !p; $('#erro').hidden = true;
+  $('#hist').innerHTML = p && p.hist.length ? 'Histórico: ' + p.hist.map((h) => esc(h.etapa) + ' em ' + dm(h.em)).join(' → ') : '';
+  $('#lMotivo').hidden = f.etapa.value !== 'Perdido';
+  $('#dPedido').showModal();
+  if (etapa) salvar(true);   // veio do botão de avançar: mostra o que falta para a etapa nova, sem salvar
+}
+
+function salvar(soConferir) {
+  const f = $('#form'), p = { hist: [], apagado: false, exemplo: false, id: novoId(), ...(editando || {}) }, antes = editando ? editando.etapa : null;
+  for (const c of ['nome', 'pedido', 'passo', 'passoData', 'prazo', 'obs', 'etapa']) p[c] = f[c].value.trim();
+  p.zap = soNumeros(f.zap.value); p.qtd = numero(f.qtd.value); p.valor = numero(f.valor.value);
+  p.exemplo = !!editando && editando.exemplo && p.zap === editando.zap && p.nome === editando.nome;   // mudou nome ou telefone: o pedido passa a ser da pessoa
+  p.motivo = p.etapa === 'Perdido' ? f.motivo.value : '';
+  const falta = faltas(p);
+  $('#erro').hidden = !falta.length;
+  $('#erro').innerHTML = '<ul>' + falta.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>';
+  if (falta.length) $('#erro').scrollIntoView({ block: 'nearest' });
+  if (falta.length || soConferir === true) return;
+  if (p.etapa !== antes) p.hist = [...p.hist, { etapa: p.etapa, em: hoje() }];
+  if (editando) Object.assign(editando, p); else pedidos.push(p);
+  $('#dPedido').close(); gravar();
+}
+
+function abrirZap(p) {
+  $('#zapTexto').value = mensagem(p);
+  $('#zapAbre').onclick = () => { $('#zapAbre').href = linkZap(p, $('#zapTexto').value); };
+  $('#zapAbre').href = linkZap(p, mensagem(p));
+  $('#zapCopia').textContent = 'Copiar texto';
+  $('#dZap').showModal();
+}
+
+function copiaTexto() { return JSON.stringify({ modelo: 'crm-grafica', versao: 1, exportadoEm: new Date().toISOString(), pedidos }, null, 1); }
+function trazerCopia(texto) {
+  let lista;
+  try { lista = lerLista(texto); if (!lista.length) throw new Error('vazio'); } catch (e) { alert('Este arquivo não é uma cópia deste CRM, ou não tem nenhum pedido. Nada foi alterado.'); return false; }
+  if (!confirm('Trazer esta cópia troca os ' + pedidos.length + ' pedidos de agora pelos ' + lista.length + ' da cópia. Continuar?')) return false;
+  pedidos = lista; ilegivel = false; gravar(); return true;
+}
+function planilhaTexto() {
+  const cel = (t) => { let s = String(t ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const cab = ['Nome', 'WhatsApp', 'O que pediu', 'Quantidade', 'Valor', 'Etapa', 'Próximo passo', 'Quando', 'Prazo de entrega', 'Motivo da perda', 'Observação'];
+  return '\ufeff' + [cab, ...vivos().map((p) => [p.nome, p.zap, p.pedido, p.qtd, p.valor === '' ? '' : String(p.valor).replace('.', ','), p.etapa, p.passo, dma(p.passoData), dma(p.prazo), p.motivo, p.obs])]
+    .map((l) => l.map(cel).join(';')).join('\r\n');
+}
+function baixar(nome, texto, tipo) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], { type: tipo })); a.download = nome;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+
+function exemplos() {
+  const e = (nome, pedido, qtd, valor, etapa, passo, d, prazo, motivo) => ({ id: novoId(), nome, zap: '', pedido, qtd, valor, etapa, passo,
+    passoData: d === null ? '' : maisDias(d), prazo: prazo === null ? '' : maisDias(prazo), obs: '', motivo: motivo || '', hist: [{ etapa, em: maisDias(-3) }], apagado: false, exemplo: true });
+  pedidos = pedidos.filter((p) => !p.exemplo);   // sobra de exemplos antigos na lixeira
+  for (const x of [
+    e('Ana Lima', '50 camisetas com estampa na frente', 50, 1450, 'Orçamento enviado', 'Cobrar resposta do orçamento', -2, null),
+    e('Bruno Reis', 'Arte do uniforme do time', '', '', 'Novo', 'Mandar orçamento', -1, null),
+    e('Carla Souza', '20 ecobags', 20, 380, 'Orçamento enviado', 'Confirmar a arte', 0, null),
+    e('Loja do Dani', '100 etiquetas', 100, 260, 'Em produção', 'Avisar que ficou pronto', 0, 4),
+    e('Time do bairro', '18 camisas de jogo', 18, 1260, 'Em produção', 'Entregar o pedido', 2, 2),
+    e('Fabi Nunes', '30 canecas', 30, 540, 'Aprovado', 'Começar a produção', 1, 9),
+    e('Edu Martins', '10 moletons', 10, 890, 'Orçamento enviado', 'Voltar a falar', 5, null),
+    e('Gil Prado', '40 bonés', 40, 720, 'Perdido', '', null, null, 'Preço'),
+    e('Helô Dias', '15 aventais', 15, 450, 'Entregue', '', null, -1),
+  ].entries()) { x[1].zap = '0090000000' + x[0]; pedidos.push(x[1]); }   // DDD 00: número que não existe
+  gravar();
+}
+
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('button,[data-abre]'); if (!b) return;
+  const d = b.dataset;
+  if (d.fecha !== undefined) b.closest('dialog').close();
+  else if (d.abre) { document.querySelectorAll('dialog[open]').forEach((x) => x.close()); $('#' + d.abre).showModal(); }
+  else if (d.aba) { aba = d.aba; desenhar(); scrollTo(0, 0); }
+  else if (d.etapa) { etapaAba = d.etapa; aba = 'etapas'; desenhar(); }
+  else if (d.edita) abrirPedido(achar(d.edita));
+  else if (d.avanca) { const p = achar(d.avanca); abrirPedido(p, ETAPAS[ETAPAS.indexOf(p.etapa) + 1]); }
+  else if (d.zap) abrirZap(achar(d.zap));
+  else if (d.restaura) { achar(d.restaura).apagado = false; gravar(); }
+  else if (d.some) { if (confirm('Apagar de vez? Não dá para desfazer.')) { pedidos = pedidos.filter((p) => p.id !== d.some); gravar(); } }
+  else if (d.exemplos !== undefined || b.id === 'exemplos') {
+    if (!vivos().some((p) => p.exemplo)) exemplos();
+    else if (confirm('Apagar os pedidos de exemplo? Os seus pedidos ficam.')) { pedidos = pedidos.filter((p) => !p.exemplo); gravar(); }
+  }
+  else if (b.id === 'novo') abrirPedido(null);
+  else if (b.id === 'apagar') { if (!editando) $('#dPedido').close(); else if (confirm('Apagar o pedido de ' + editando.nome + '? Ele vai para a lixeira e dá para restaurar.')) { editando.apagado = true; $('#dPedido').close(); gravar(); } }
+  else if (b.id === 'baixar') baixar('copia-crm-' + hoje() + '.json', copiaTexto(), 'application/json');
+  else if (b.id === 'planilha') baixar('pedidos-' + hoje() + '.csv', planilhaTexto(), 'text/csv;charset=utf-8');
+  else if (b.id === 'trazer') $('#arquivo').click();
+  else if (b.id === 'zapCopia') { const t = $('#zapTexto'); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).catch(() => { t.select(); document.execCommand('copy'); }); b.textContent = 'Copiado'; }
+});
+$('#form').addEventListener('submit', (ev) => { ev.preventDefault(); salvar(); });
+$('#form').etapa.addEventListener('change', (ev) => { $('#lMotivo').hidden = ev.target.value !== 'Perdido'; });
+$('#arquivo').addEventListener('change', (ev) => { const a = ev.target.files[0]; if (a) a.text().then((t) => { if (trazerCopia(t)) $('#dMenu').close(); }); ev.target.value = ''; });
+$('#form').etapa.innerHTML = ETAPAS.map((e) => '<option>' + e + '</option>').join('');
+$('#form').motivo.innerHTML = '<option value="">Escolha</option>' + MOTIVOS.map((m) => '<option>' + m + '</option>').join('');
+// Duas abas abertas: a que não salvou relê o que a outra gravou, para uma não apagar o pedido da outra.
+addEventListener('storage', (ev) => {
+  if (ev.key !== CHAVE) return;
+  try { pedidos = lerLista(ev.newValue || '[]'); } catch (e) { return; }
+  if (editando) editando = achar(editando.id) || null;   // a ficha aberta passa a apontar para o pedido relido
+  desenhar();
+});
+// Página esquecida aberta de um dia para o outro: ao voltar para ela, "hoje" é recalculado.
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('dialog[open]')) desenhar(); });
+setInterval(() => { if (hoje() !== diaDesenhado && !document.querySelector('dialog[open]')) desenhar(); }, 60000);
+desenhar();
+</script>
+</body>
+</html>
