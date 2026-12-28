@@ -272,10 +272,15 @@ h1 .gira.troca{clip-path:inset(-20% 100% -20% 0)}
 .mascote{position:relative;z-index:1;width:88vw;margin:-5vw auto -3vw;pointer-events:none}
 .mascote::before{content:"";position:absolute;left:13%;top:6%;width:74%;aspect-ratio:1;border-radius:50%;background:var(--laranja);transform:translate3d(calc(var(--mx,0)*16px),calc(var(--my,0)*12px),0)}
 .mascote img{position:relative;display:block;width:100%;height:auto;transform-origin:50% 92%;transform:translate3d(calc(var(--mx,0)*-10px),calc(var(--sy,0)*.05px),0) rotate(calc(var(--mx,0)*2.4deg));-webkit-mask-image:linear-gradient(#000 80%,transparent 98%),linear-gradient(90deg,transparent 1%,#000 16%,#000 84%,transparent 99%);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 80%,transparent 98%),linear-gradient(90deg,transparent 1%,#000 16%,#000 84%,transparent 99%);mask-composite:intersect;animation:chega .9s cubic-bezier(.2,.8,.3,1) backwards .1s}
-.dores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
-.dor{display:flex;align-items:center;min-height:66px;padding:10px 14px;border-radius:14px;border:2px solid var(--tinta);background:#fff8ee;font:700 16px/1.25 Archivo,system-ui,sans-serif;text-decoration:none;transition:background .15s,transform .15s;animation:sobe .5s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i)*70ms + .55s)}
-.dor:first-child{background:var(--laranja)}
-.dor:hover{background:var(--laranja);transform:translateY(-3px)}
+/* prova na capa: os três projetos, cada um com a cor dele */
+.provas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.prova{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:88px;padding:12px 14px;border-radius:14px;border:2px solid var(--tinta);text-decoration:none;color:#fff;background:var(--f);transition:transform .15s;animation:sobe .5s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i)*70ms + .55s)}
+.prova:last-child{grid-column:1/-1;min-height:0}
+.prova:hover{transform:translateY(-3px)}
+.prova b{font:400 23px/1.02 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;color:var(--c)}
+.prova span{font:600 13.5px/1.25 Archivo,system-ui,sans-serif}
+.prova span::after{content:" \2197";color:var(--c)}
+.capa-texto .entrar{display:inline-flex;margin-top:14px;padding:13px 22px;border-radius:14px;background:var(--laranja);border:2px solid var(--tinta);font:700 17px/1 Archivo,system-ui,sans-serif;text-decoration:none;color:var(--tinta)}
 @keyframes revela{from{clip-path:inset(-20% 100% -20% -4%)}to{clip-path:inset(-20% -4% -20% -4%)}}
 @keyframes sobe{from{opacity:0;transform:translateY(18px)}}
 /* títulos das seções entram quando chegam na tela (só com a classe anima, posta pelo pagina.js) */
@@ -341,7 +346,7 @@ h1 .gira.troca{clip-path:inset(-20% 100% -20% 0)}
 .ingresso:hover .i-b,.ingresso:active .i-b{transform:rotate(9deg) translate(5px,-2px)}
 .fecho-zap{margin-top:22px;font-weight:600}.fecho-zap a{font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px;white-space:nowrap}
 @media(min-width:900px){
-  .dor{font-size:17px}
+  .provas{grid-template-columns:repeat(3,minmax(0,1fr))}.prova{min-height:104px}.prova:last-child{grid-column:auto;min-height:104px}
   .placar{grid-column:1/3;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-bottom:56px}.placar strong{font-size:150px}.placar b{font-size:40px}.placar span{font-size:19px}
   .marcos{margin-top:28px}.marcos li{font-size:19px}.marcos b{font-size:20px}
   #fila .caixa{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -353,4 +358,4 @@ h1 .gira.troca{clip-path:inset(-20% 100% -20% 0)}
   .ingresso{grid-template-columns:minmax(0,1fr) 250px;max-width:none}.i-a{padding:34px 40px}.i-a strong{font-size:104px}.i-a em{font-size:20px}.i-b img{width:176px}
   .fecho-zap{font-size:19px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.obj img,.mascote img,.l1,.l2,.dor,.conversa .ativo,.opcoes button,.faixa div{animation:none}.mascote img,.mascote::before{transform:none}.barra,.gira,.carimbo,.ingresso,.i-b{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.obj img,.mascote img,.l1,.l2,.prova,.conversa .ativo,.opcoes button,.faixa div{animation:none}.mascote img,.mascote::before{transform:none}.barra,.gira,.carimbo,.ingresso,.i-b{transition:none}}

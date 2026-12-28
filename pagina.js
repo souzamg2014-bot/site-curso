@@ -190,11 +190,6 @@
     palco.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); avancar(); } });
     segue.addEventListener('click', avancar);
     volta.addEventListener('click', () => ir(n - 1, true));
-    // as frases da capa já chegam com a resposta marcada
-    for (const a of document.querySelectorAll('.dor')) a.addEventListener('click', () => {
-      const i = campos.findIndex((c) => c.dataset.rotulo === a.dataset.campo);
-      if (i >= 0) { campos[i].value = a.dataset.valor; anotar(i); ir(n); }
-    });
     ir(0);
   }
 
