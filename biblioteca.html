@@ -105,6 +105,65 @@ Regras:
 - Se a pessoa pediu menos movimento no sistema (prefers-reduced-motion), mostre o objeto pronto e parado.
 
 No fim, diga o que eu mudo no arquivo para trocar as cores, os tempos e a ordem das peças.</pre><button class="botao copiar" type="button">Copiar o prompt</button></details>
+      <details class="ver-prompt"><summary>Vídeo de apresentação de app (30 s)</summary><p>Adaptado de um prompt de @o.bonatti, do Instagram. Testei em 30/12/2026 no Claude Code, com Friva IA, e gravei com o HyperFrames. Troque o que está entre colchetes e deixe o logo, as fontes e algumas capturas do seu app na mesma pasta. As telas que aparecem no vídeo são desenhadas pela IA: confira uma por uma e avise no vídeo que são ilustrativas.</p><pre class="prompt" tabindex="0">Crie em HTML (1920x1080, GSAP) um motion de 30s estilo lançamento de app, com a identidade de [marca] em fundo claro: headlines grandes com reveal palavra por palavra, mockups de UI, transições rápidas com echo trail e sem cortes secos. Marca: [nome] | Logo: [arquivo do logo] | Tagline: [frase da marca]
+
+Recurso em destaque: [o que o recurso faz, em duas ou três frases, com um exemplo de uso]
+
+Cenas: abertura com o logo → "[frase 1]" → "[frase 2]" → "[frase 3]" → "[frase 4]" → "[frase 5]" → elementos formam o logo → logo + tagline. Crie a UI de cada cena de acordo com a frase.
+
+Identidade da marca (use inteira):
+- Cores: [cada cor com o código e onde ela entra: texto, fundo, destaque]
+- Fontes: [fonte dos títulos e fonte dos textos, com o caminho de cada arquivo]. Nenhuma frase inteira em maiúsculas.
+- Logo: [arquivo para fundo claro] e [arquivo para fundo escuro]. Não redesenhe, não estique, sem sombra nem contorno.
+- Telas do app: [cantos, botões, cartões e os itens da barra de baixo]. Abra as capturas reais do app em [pasta das capturas] e siga o desenho delas. Não copie delas: rosto, nomes de pessoa, valores nem percentuais.
+
+Notas para gravar em vídeo (não mudam o pedido acima):
+- Escreva tudo em um arquivo só, index.html. GSAP entra por &lt;script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"&gt;&lt;/script&gt;. Nenhuma outra biblioteca.
+- A página vai ser gravada pelo HyperFrames. O elemento raiz é &lt;div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080"&gt;, com 1920x1080 px fixos e overflow escondido. Toda a animação fica numa única gsap.timeline({ paused: true }), com exatamente 30 s, registrada assim: window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+- O gravador pula para qualquer instante da timeline, e o quadro precisa sair sempre igual. Então: nada de setTimeout, setInterval, requestAnimationFrame, animação ou transição de CSS, nem Math.random sem semente fixa. Tudo o que se mexe é tween dessa timeline.
+- Enquanto houver tela do app no quadro, mostre no rodapé, pequeno e por cima de tudo, o selo "Telas ilustrativas · dados fictícios".
+- Nas telas, só dados fictícios: nada de foto, rosto, nome completo de pessoa, preço, percentual nem número de usuários.</pre><button class="botao copiar" type="button">Copiar o prompt</button></details>
+      <details class="ver-prompt"><summary>Vídeo de lançamento de app, com celular em 3D (30 s)</summary><p>Adaptado de um prompt de @o.bonatti, do Instagram. Testei em 30/12/2026 no Claude Code, com o cartão de selos da Friva, e gravei com o HyperFrames. Troque o que está entre colchetes e deixe o logo, as fontes e algumas capturas do seu app na mesma pasta. As telas que aparecem no vídeo são desenhadas pela IA: confira uma por uma e avise no vídeo que são ilustrativas.</p><pre class="prompt" tabindex="0">Crie em HTML (1920x1080, GSAP) um vídeo promocional de app de 30s, estilo lançamento em loja de aplicativos, com a identidade de [marca]: fundo escuro com brilho na cor de destaque, celular 3D flutuando (sem marca de fabricante), headline com a palavra-chave em itálico, zoom na tela, cards saltando do celular e transições com blur.
+
+App: [nome] | Logo: [arquivo do logo] | Tagline: [frase da marca]
+
+Recurso em destaque: [o que o recurso faz, em duas ou três frases, com um exemplo de uso]
+
+Cenas: "[frase 1]" → "[frase 2]" → "[frase 3]" → "[frase 4]" → "[frase 5]" → celulares em leque → logo + tagline.
+Crie a tela do app de cada cena de acordo com a frase.
+
+Identidade da marca (use inteira):
+- Cores: [cada cor com o código e onde ela entra: texto, fundo, destaque]
+- Fontes: [fonte dos títulos e fonte dos textos, com o caminho de cada arquivo]. Nenhuma frase inteira em maiúsculas.
+- Logo: [arquivo para fundo claro] e [arquivo para fundo escuro]. Não redesenhe, não estique, sem sombra nem contorno.
+- Telas do app: [cantos, botões, cartões e os itens da barra de baixo]. Abra as capturas reais do app em [pasta das capturas] e siga o desenho delas. Não copie delas: rosto, nomes de pessoa, valores nem percentuais.
+
+Notas para gravar em vídeo (não mudam o pedido acima):
+- Escreva tudo em um arquivo só, index.html. GSAP entra por &lt;script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"&gt;&lt;/script&gt;. Nenhuma outra biblioteca.
+- A página vai ser gravada pelo HyperFrames. O elemento raiz é &lt;div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080"&gt;, com 1920x1080 px fixos e overflow escondido. Toda a animação fica numa única gsap.timeline({ paused: true }), com exatamente 30 s, registrada assim: window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+- O gravador pula para qualquer instante da timeline, e o quadro precisa sair sempre igual. Então: nada de setTimeout, setInterval, requestAnimationFrame, animação ou transição de CSS, nem Math.random sem semente fixa. Tudo o que se mexe é tween dessa timeline.
+- Enquanto houver tela do app no quadro, mostre no rodapé, pequeno e por cima de tudo, o selo "Telas ilustrativas · dados fictícios".
+- Nas telas, só dados fictícios: nada de foto, rosto, nome completo de pessoa, preço, percentual nem número de usuários.</pre><button class="botao copiar" type="button">Copiar o prompt</button></details>
+      <details class="ver-prompt"><summary>Comercial de um recurso, com o produto girando (15 s)</summary><p>Adaptado de um prompt de @o.bonatti, do Instagram. Testei em 30/12/2026 no Claude Code, com a promoção da Friva, e gravei com o HyperFrames. Troque o que está entre colchetes e deixe o logo, as fontes e algumas capturas do seu app na mesma pasta. As telas que aparecem no vídeo são desenhadas pela IA: confira uma por uma e avise no vídeo que são ilustrativas.</p><pre class="prompt" tabindex="0">Crie em HTML (1920x1080, GSAP) um comercial de 15s para [produto], mostrado num celular sem marca de fabricante, com a identidade de [marca]: duas cores ([cor 1] e [cor 2]) alternando em blocos, títulos grandes, o produto em 3D girando como protagonista, transições rápidas com motion blur e echo trail.
+
+Marca: [nome] | Logo: [arquivo do logo] | Tagline: [frase da marca]
+
+Recurso em destaque: [o que o recurso faz, em duas ou três frases, com um exemplo de uso]
+
+Cenas: pontinho explode na tela → "[frase 1]" → close nos detalhes do produto → "[frase 2]" com o produto girando → "[opção 1]" e "[opção 2]" aparecendo em cards ao redor do produto → "[frase 3]" → "[palavra 1]" "[palavra 2]" "[palavra 3]" → logo + tagline.
+
+Identidade da marca (use inteira):
+- Cores: [cada cor com o código e onde ela entra: texto, fundo, destaque]
+- Fontes: [fonte dos títulos e fonte dos textos, com o caminho de cada arquivo]. Nenhuma frase inteira em maiúsculas.
+- Logo: [arquivo para fundo claro] e [arquivo para fundo escuro]. Não redesenhe, não estique, sem sombra nem contorno.
+- Telas do app: [cantos, botões, cartões e os itens da barra de baixo]. Abra as capturas reais do app em [pasta das capturas] e siga o desenho delas. Não copie delas: rosto, nomes de pessoa, valores nem percentuais.
+
+Notas para gravar em vídeo (não mudam o pedido acima):
+- Escreva tudo em um arquivo só, index.html. GSAP entra por &lt;script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"&gt;&lt;/script&gt;. Nenhuma outra biblioteca.
+- A página vai ser gravada pelo HyperFrames. O elemento raiz é &lt;div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1920" data-height="1080"&gt;, com 1920x1080 px fixos e overflow escondido. Toda a animação fica numa única gsap.timeline({ paused: true }), com exatamente 15 s, registrada assim: window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+- O gravador pula para qualquer instante da timeline, e o quadro precisa sair sempre igual. Então: nada de setTimeout, setInterval, requestAnimationFrame, animação ou transição de CSS, nem Math.random sem semente fixa. Tudo o que se mexe é tween dessa timeline.
+- Enquanto houver tela do app no quadro, mostre no rodapé, pequeno e por cima de tudo, o selo "Telas ilustrativas · dados fictícios".
+- Nas telas, só dados fictícios: nada de foto, rosto, nome completo de pessoa, preço, percentual nem número de usuários.</pre><button class="botao copiar" type="button">Copiar o prompt</button></details>
       <p class="nota">Quer ver o antes e o depois da sua ideia? <a href="teste.html">Faça o teste grátis</a>, que monta um prompt com uma referência de design.</p>
     </div>
     <div class="etapa" id="repositorios">
